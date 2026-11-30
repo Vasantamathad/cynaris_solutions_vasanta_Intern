@@ -1,0 +1,4 @@
+Question,PandasAI Result,Manual Pandas Result,Match,Accuracy Notes
+How many startups are present in the dataset?,2459,2349 unique startup names (3044 total funding records),Yes,PandasAI counted unique startup names accurately.
+Which industry received the highest total funding?,E-Commerce,"E-Commerce ($8,261,735,692.54)",Yes,PandasAI identified the same top-funded industry as Manual Pandas.
+Which startup received the highest funding?,Rapido Bike Taxi,"Flipkart ($4,059,700,000.00 total) | Single round max: Rapido Bike Taxi ($3,900,000,000.00)",Partial,PandasAI picked the single largest funding round instead of summing multiple rounds per startup.
