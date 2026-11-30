@@ -1,0 +1,60 @@
+W5D1 - PandasAI Natural Language Query Results
+Generated At : 2026-11-30 21:28:50
+Backend Mode : pandasai_v3_litellm (gemini/gemini-3.5-flash-lite)
+======================================================================
+
+Query #1: How many startups are present in the dataset?
+Status   : SUCCESS
+Answer   : 2459
+Error    : None
+----------------------------------------------------------------------
+Query #2: Which city has the highest number of startups?
+Status   : SUCCESS
+Answer   : Bengaluru
+Error    : None
+----------------------------------------------------------------------
+Query #3: Which industry received the highest total funding?
+Status   : SUCCESS
+Answer   : E-Commerce
+Error    : None
+----------------------------------------------------------------------
+Query #4: What is the average funding amount?
+Status   : SUCCESS
+Answer   : 22332168.96688493
+Error    : None
+----------------------------------------------------------------------
+Query #5: Which startup received the highest funding?
+Status   : SUCCESS
+Answer   : Rapido Bike Taxi
+Error    : None
+----------------------------------------------------------------------
+Query #6: What are the top 5 most funded startups?
+Status   : SUCCESS
+Answer   : startup_name  total_funding
+0                  Flipkart   4.059700e+09
+1          Rapido Bike Taxi   3.900000e+09
+2                     Paytm   3.148950e+09
+3  \\xc2\\xa0News in shorts   2.020000e+09
+4  \\xc2\\xa0Loylty Rewards   2.019350e+09
+Error    : None
+----------------------------------------------------------------------
+Query #7: Which investment type is most common?
+Status   : SUCCESS
+Answer   : The most common investment type is Private Equity.
+Error    : None
+----------------------------------------------------------------------
+Query #8: Which year recorded the highest funding?
+Status   : SUCCESS
+Answer   : The year that recorded the highest funding is 2015.
+Error    : None
+----------------------------------------------------------------------
+Query #9: Which cities have the most startup activity?
+Status   : SUCCESS
+Answer   : The cities with the most startup activity are: Bengaluru, Mumbai, New Delhi, Gurgaon, Pune.
+Error    : None
+----------------------------------------------------------------------
+Query #10: What are the top 5 industries based on total funding?
+Status   : SUCCESS
+Answer   : The top 5 industries based on total funding are: E-Commerce, Consumer Internet, Transportation, Technology, \\xc2\\xa0News Aggregator mobile app.
+Error    : None
+----------------------------------------------------------------------

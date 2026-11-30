@@ -1,0 +1,12 @@
+column_name,dtype,total_rows,non_null_count,missing_count,missing_percent,unique_count,raw_duplicate_rows,sample_values
+sr_no,Int64,3044,3044,0,0.0,3044,0,1 | 2 | 3
+date,datetime64[ns],3044,3043,1,0.03,1030,0,2020-01-09 00:00:00 | 2020-01-13 00:00:00 | 2020-01-09 00:00:00
+startup_name,object,3044,3044,0,0.0,2459,0,BYJU’S | Shuttl | Mamaearth
+industry_vertical,object,3044,2873,171,5.62,808,0,E-Tech | Transportation | E-Commerce
+sub_vertical,object,3044,2108,936,30.75,1942,0,E-learning | App based shuttle service | Retailer of baby and toddler products
+city_location,object,3044,2864,180,5.91,105,0,Bengaluru | Gurgaon | Bengaluru
+investors_name,object,3044,3020,24,0.79,2401,0,Tiger Global Management | Susquehanna Growth Equity | Sequoia Capital India
+investment_type,object,3044,3040,4,0.13,49,0,Private Equity Round | Series C | Series B
+amount_usd,float64,3044,2077,967,31.77,462,0,200000000.0 | 8048394.0 | 18358860.0
+remarks,object,3044,419,2625,86.24,72,0,Pre-Series A | Pre-Series A | Pre-Series A
+year,Int64,3044,3043,1,0.03,6,0,2020 | 2020 | 2020
