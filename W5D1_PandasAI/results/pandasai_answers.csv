@@ -1,0 +1,16 @@
+query_number,question,pandasai_answer,status,error
+1,How many startups are present in the dataset?,2459,SUCCESS,None
+2,Which city has the highest number of startups?,Bengaluru,SUCCESS,None
+3,Which industry received the highest total funding?,E-Commerce,SUCCESS,None
+4,What is the average funding amount?,22332168.96688493,SUCCESS,None
+5,Which startup received the highest funding?,Rapido Bike Taxi,SUCCESS,None
+6,What are the top 5 most funded startups?,"startup_name  total_funding
+0                  Flipkart   4.059700e+09
+1          Rapido Bike Taxi   3.900000e+09
+2                     Paytm   3.148950e+09
+3  \\xc2\\xa0News in shorts   2.020000e+09
+4  \\xc2\\xa0Loylty Rewards   2.019350e+09",SUCCESS,None
+7,Which investment type is most common?,The most common investment type is Private Equity.,SUCCESS,None
+8,Which year recorded the highest funding?,The year that recorded the highest funding is 2015.,SUCCESS,None
+9,Which cities have the most startup activity?,"The cities with the most startup activity are: Bengaluru, Mumbai, New Delhi, Gurgaon, Pune.",SUCCESS,None
+10,What are the top 5 industries based on total funding?,"The top 5 industries based on total funding are: E-Commerce, Consumer Internet, Transportation, Technology, \\xc2\\xa0News Aggregator mobile app.",SUCCESS,None
