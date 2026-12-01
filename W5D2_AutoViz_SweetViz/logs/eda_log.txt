@@ -1,0 +1,34 @@
+2026-12-01 19:29:09 | INFO | Starting W5D2 AutoViz & SweetViz pipeline.
+2026-12-01 19:29:09 | INFO | Loaded dataset 'E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\data\indian_startup_funding.csv' (3044 rows x 10 cols).
+2026-12-01 19:29:09 | INFO | Cleaned dataset ready for EDA (3044 rows x 10 cols).
+2026-12-01 19:29:13 | ERROR | W5D2 pipeline failed: No module named 'IPython'
+Traceback (most recent call last):
+  File "E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\main.py", line 439, in main
+    autoviz_files, autoviz_sec = run_autoviz_eda(
+  File "E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\main.py", line 248, in run_autoviz_eda
+    from autoviz.AutoViz_Class import AutoViz_Class
+  File "E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\venv\lib\site-packages\autoviz\__init__.py", line 3, in <module>
+    from .AutoViz_Class import AutoViz_Class
+  File "E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\venv\lib\site-packages\autoviz\AutoViz_Class.py", line 27, in <module>
+    from pandas_dq import Fix_DQ, dq_report
+  File "E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\venv\lib\site-packages\pandas_dq.py", line 1060, in <module>
+    from IPython.display import display
+ModuleNotFoundError: No module named 'IPython'
+2026-12-01 19:31:30 | INFO | Starting W5D2 AutoViz & SweetViz pipeline.
+2026-12-01 19:31:30 | INFO | Loaded dataset 'E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\data\indian_startup_funding.csv' (3044 rows x 10 cols).
+2026-12-01 19:31:30 | INFO | Cleaned dataset ready for EDA (3044 rows x 10 cols).
+2026-12-01 19:31:36 | INFO | Running AutoViz (chart_format='html', depVar='amount_usd')...
+2026-12-01 19:31:40 | INFO | AutoViz completed in 9.31s (6 HTML files). Index saved to 'E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\results\autoviz_report.html'.
+2026-12-01 19:31:40 | INFO | Running SweetViz analyze() on full dataset (3044 rows)...
+2026-12-01 19:31:42 | INFO | SweetViz completed in 2.60s. HTML saved to 'E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\results\sweetviz_report.html'.
+2026-12-01 19:31:42 | INFO | Saved W5D2 comparison report (98-word comparison) to 'E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\results\eda_comparison_report.md'.
+2026-12-01 19:31:42 | INFO | W5D2 pipeline completed successfully.
+2026-12-01 19:41:09 | INFO | Starting W5D2 AutoViz & SweetViz pipeline.
+2026-12-01 19:41:09 | INFO | Loaded dataset 'E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\data\indian_startup_funding.csv' (3044 rows x 10 cols).
+2026-12-01 19:41:09 | INFO | Cleaned dataset ready for EDA (3044 rows x 10 cols).
+2026-12-01 19:41:11 | INFO | Running AutoViz (chart_format='html', depVar='amount_usd')...
+2026-12-01 19:41:14 | INFO | AutoViz completed in 4.42s (6 HTML files). Index saved to 'E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\results\autoviz_report.html'.
+2026-12-01 19:41:14 | INFO | Running SweetViz analyze() on full dataset (3044 rows)...
+2026-12-01 19:41:16 | INFO | SweetViz completed in 2.30s. HTML saved to 'E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\results\sweetviz_report.html'.
+2026-12-01 19:41:16 | INFO | Saved W5D2 comparison report (98-word comparison) to 'E:\Cynaris_solutions\W5D2_AutoViz_SweetViz\results\eda_comparison_report.md'.
+2026-12-01 19:41:16 | INFO | W5D2 pipeline completed successfully.
