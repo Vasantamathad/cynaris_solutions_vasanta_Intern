@@ -1,0 +1,182 @@
+W5D3 Analytical Query Outputs (100,000-Row CSV)
+Generated At: 2026-12-01 20:31:34
+===========================================================================
+
+### Q1: Industry Aggregation
+[DuckDB (5.903 ms)]
+  industry  deal_count  total_funding_usd  avg_funding_usd
+E-Commerce       22196       1.414455e+11     6.372568e+06
+   FinTech       20065       1.310476e+11     6.531153e+06
+    EdTech       14164       8.810720e+10     6.220503e+06
+      SaaS       13796       8.601130e+10     6.234510e+06
+HealthTech        9874       6.344982e+10     6.425949e+06
+ Logistics        8029       5.186008e+10     6.459096e+06
+ AI & Data        6894       4.114995e+10     5.968951e+06
+ CleanTech        4982       3.228057e+10     6.479439e+06
+
+[Polars (4.972 ms)]
+  industry  deal_count  total_funding_usd  avg_funding_usd
+E-Commerce       22196       1.414455e+11     6.372568e+06
+   FinTech       20065       1.310476e+11     6.531153e+06
+    EdTech       14164       8.810720e+10     6.220503e+06
+      SaaS       13796       8.601130e+10     6.234510e+06
+HealthTech        9874       6.344982e+10     6.425949e+06
+ Logistics        8029       5.186008e+10     6.459096e+06
+ AI & Data        6894       4.114995e+10     5.968951e+06
+ CleanTech        4982       3.228057e+10     6.479439e+06
+
+[Pandas (7.715 ms)]
+  industry  deal_count  total_funding_usd  avg_funding_usd
+E-Commerce       22196       1.414455e+11     6.372568e+06
+   FinTech       20065       1.310476e+11     6.531153e+06
+    EdTech       14164       8.810720e+10     6.220503e+06
+      SaaS       13796       8.601130e+10     6.234510e+06
+HealthTech        9874       6.344982e+10     6.425949e+06
+ Logistics        8029       5.186008e+10     6.459096e+06
+ AI & Data        6894       4.114995e+10     5.968951e+06
+ CleanTech        4982       3.228057e+10     6.479439e+06
+---------------------------------------------------------------------------
+### Q2: Filter + City Grouping
+[DuckDB (4.109 ms)]
+     city  high_value_deals  total_funding_usd
+Bengaluru              4836       9.013353e+10
+   Mumbai              3111       5.454353e+10
+New Delhi              2433       4.296091e+10
+  Gurgaon              1687       3.039888e+10
+     Pune              1232       2.285747e+10
+Hyderabad              1082       2.175794e+10
+  Chennai               788       1.424868e+10
+    Noida               636       1.140665e+10
+
+[Polars (3.547 ms)]
+     city  high_value_deals  total_funding_usd
+Bengaluru              4836       9.013353e+10
+   Mumbai              3111       5.454353e+10
+New Delhi              2433       4.296091e+10
+  Gurgaon              1687       3.039888e+10
+     Pune              1232       2.285747e+10
+Hyderabad              1082       2.175794e+10
+  Chennai               788       1.424868e+10
+    Noida               636       1.140665e+10
+
+[Pandas (4.79 ms)]
+     city  high_value_deals  total_funding_usd
+Bengaluru              4836       9.013353e+10
+   Mumbai              3111       5.454353e+10
+New Delhi              2433       4.296091e+10
+  Gurgaon              1687       3.039888e+10
+     Pune              1232       2.285747e+10
+Hyderabad              1082       2.175794e+10
+  Chennai               788       1.424868e+10
+    Noida               636       1.140665e+10
+---------------------------------------------------------------------------
+### Q3: Top 10 Startups
+[DuckDB (7.521 ms)]
+startup_name  rounds  total_funding_usd
+Startup_2207      35       3.256496e+09
+Startup_0579      34       2.852951e+09
+Startup_2108      28       2.052288e+09
+Startup_0527      43       1.072477e+09
+Startup_0926      51       1.056955e+09
+Startup_0237      45       1.027821e+09
+Startup_2313      56       8.780077e+08
+Startup_1546      41       8.470389e+08
+Startup_0621      44       8.334498e+08
+Startup_0802      50       8.107497e+08
+
+[Polars (6.712 ms)]
+startup_name  rounds  total_funding_usd
+Startup_2207      35       3.256496e+09
+Startup_0579      34       2.852951e+09
+Startup_2108      28       2.052288e+09
+Startup_0527      43       1.072477e+09
+Startup_0926      51       1.056955e+09
+Startup_0237      45       1.027821e+09
+Startup_2313      56       8.780077e+08
+Startup_1546      41       8.470389e+08
+Startup_0621      44       8.334498e+08
+Startup_0802      50       8.107497e+08
+
+[Pandas (7.767 ms)]
+startup_name  rounds  total_funding_usd
+Startup_2207      35       3.256496e+09
+Startup_0579      34       2.852951e+09
+Startup_2108      28       2.052288e+09
+Startup_0527      43       1.072477e+09
+Startup_0926      51       1.056955e+09
+Startup_0237      45       1.027821e+09
+Startup_2313      56       8.780077e+08
+Startup_1546      41       8.470389e+08
+Startup_0621      44       8.334498e+08
+Startup_0802      50       8.107497e+08
+---------------------------------------------------------------------------
+### Q4: Year x Investment Type
+[DuckDB (9.128 ms)]
+ year investment_type  deals  avg_funding_usd  max_funding_usd
+ 2016    Seed Funding   3828     6.109085e+06     3.391162e+08
+ 2016        Series A   2708     6.083938e+06     2.378522e+08
+ 2016        Series B   1788     6.266936e+06     2.360124e+08
+ 2016  Private Equity   1198     5.910182e+06     1.048146e+08
+ 2016        Series C   1041     6.390544e+06     2.448446e+08
+ 2016    Debt Funding    546     5.651694e+06     1.852638e+08
+ 2017    Seed Funding   3754     6.459748e+06     6.224199e+08
+ 2017        Series A   2752     5.990254e+06     7.920950e+08
+ 2017        Series B   1885     8.193879e+06     3.055626e+09
+ 2017  Private Equity   1178     6.604417e+06     1.564484e+08
+ 2017        Series C    997     5.759323e+06     1.625208e+08
+ 2017    Debt Funding    527     5.830243e+06     1.201097e+08
+
+[Polars (7.504 ms)]
+ year investment_type  deals  avg_funding_usd  max_funding_usd
+ 2016    Seed Funding   3828     6.109085e+06     3.391162e+08
+ 2016        Series A   2708     6.083938e+06     2.378522e+08
+ 2016        Series B   1788     6.266936e+06     2.360124e+08
+ 2016  Private Equity   1198     5.910182e+06     1.048146e+08
+ 2016        Series C   1041     6.390544e+06     2.448446e+08
+ 2016    Debt Funding    546     5.651694e+06     1.852638e+08
+ 2017    Seed Funding   3754     6.459748e+06     6.224199e+08
+ 2017        Series A   2752     5.990254e+06     7.920950e+08
+ 2017        Series B   1885     8.193879e+06     3.055626e+09
+ 2017  Private Equity   1178     6.604417e+06     1.564484e+08
+ 2017        Series C    997     5.759323e+06     1.625208e+08
+ 2017    Debt Funding    527     5.830243e+06     1.201097e+08
+
+[Pandas (8.577 ms)]
+ year investment_type  deals  avg_funding_usd  max_funding_usd
+ 2016    Seed Funding   3828     6.109085e+06     3.391162e+08
+ 2016        Series A   2708     6.083938e+06     2.378522e+08
+ 2016        Series B   1788     6.266936e+06     2.360124e+08
+ 2016  Private Equity   1198     5.910182e+06     1.048146e+08
+ 2016        Series C   1041     6.390544e+06     2.448446e+08
+ 2016    Debt Funding    546     5.651694e+06     1.852638e+08
+ 2017    Seed Funding   3754     6.459748e+06     6.224199e+08
+ 2017        Series A   2752     5.990254e+06     7.920950e+08
+ 2017        Series B   1885     8.193879e+06     3.055626e+09
+ 2017  Private Equity   1178     6.604417e+06     1.564484e+08
+ 2017        Series C    997     5.759323e+06     1.625208e+08
+ 2017    Debt Funding    527     5.830243e+06     1.201097e+08
+---------------------------------------------------------------------------
+### Q5: Funding/Employee Top 5
+[DuckDB (5.671 ms)]
+  industry  avg_funding_per_employee
+ AI & Data              32499.159268
+      SaaS              31272.156088
+E-Commerce              30821.836017
+ CleanTech              30073.987606
+ Logistics              29189.467383
+
+[Polars (4.944 ms)]
+  industry  avg_funding_per_employee
+ AI & Data              32499.159268
+      SaaS              31272.156088
+E-Commerce              30821.836017
+ CleanTech              30073.987606
+ Logistics              29189.467383
+
+[Pandas (14.374 ms)]
+  industry  avg_funding_per_employee
+ AI & Data              32499.159268
+      SaaS              31272.156088
+E-Commerce              30821.836017
+ CleanTech              30073.987606
+ Logistics              29189.467383

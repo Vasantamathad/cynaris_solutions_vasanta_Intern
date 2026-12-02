@@ -1,0 +1,8 @@
+Operation,Pandas (ms),DuckDB (ms),Polars (ms),Fastest Engine
+Load CSV,85.251,120.843,22.342,Polars
+Q1: Industry Aggregation,7.715,5.903,4.972,Polars
+Q2: Filter + City Grouping,4.79,4.109,3.547,Polars
+Q3: Top 10 Startups,7.767,7.521,6.712,Polars
+Q4: Year x Investment Type,8.577,9.128,7.504,Polars
+Q5: Funding/Employee Top 5,14.374,5.671,4.944,Polars
+TOTAL (Load + 5 Queries),128.474,153.175,50.021,Polars
