@@ -44,7 +44,7 @@ python main.py
 5. Q5: Top 5 industries by average funding per employee (`amount_usd / employees`).
 
 
-## 5. Benchmark Results & Key Findings (Actual Execution)
+5. Benchmark Results & Key Findings (Actual Execution)
 Observed from `results/benchmark_results.csv`, `results/comparison_report.md`, and `logs/benchmark_log.txt` (`2026-12-01 20:31:34`, `100,000` rows / `7.56 MB`, averaged over `3` runs):
 
 | Operation | Pandas (ms) | DuckDB (ms) | Polars (ms) | Fastest Engine |
@@ -55,9 +55,9 @@ Observed from `results/benchmark_results.csv`, `results/comparison_report.md`, a
 | Q3: Top 10 Startups | 7.767 | 7.521 | 6.712 | Polars |
 | Q4: Year x Investment Type | 8.577 | 9.128 | 7.504 | Polars |
 | Q5: Funding/Employee Top 5 | 14.374 | 5.671 | 4.944 | Polars |
-| **TOTAL (Load + 5 Queries)** | **128.474** | **153.175** | **50.021** | **Polars** |
+| TOTAL (Load + 5 Queries) | 128.474 | 153.175 | 50.021 | Polars |
 
-### Key Takeaways
-- **Polars was fastest end-to-end (`50.021 ms`)** — `2.57x` faster than Pandas (`128.474 ms`) and `3.06x` faster than DuckDB (`153.175 ms`) thanks to multi-threaded Rust CSV parsing (`22.342 ms`).
-- **DuckDB beat Pandas on analytical queries (`32.332 ms` vs `43.223 ms` across Q1–Q5)** — especially on Q5 derived-column aggregation (`5.671 ms` vs `14.374 ms`, `2.53x` faster), while its `CREATE TABLE ... read_csv_auto` ingestion step (`120.843 ms`) dominated total runtime on a 7.56 MB file.
-- **Full Comparison:** See [results/comparison_report.md](results/comparison_report.md) for the 5-criteria Pandas vs DuckDB vs Polars comparison table and syntax examples.
+Key Takeaways
+- Polars was fastest end-to-end (`50.021 ms`) — `2.57x` faster than Pandas (`128.474 ms`) and `3.06x` faster than DuckDB (`153.175 ms`) thanks to multi-threaded Rust CSV parsing (`22.342 ms`).
+- DuckDB beat Pandas on analytical queries (`32.332 ms` vs `43.223 ms` across Q1–Q5) — especially on Q5 derived-column aggregation (`5.671 ms` vs `14.374 ms`, `2.53x` faster), while its `CREATE TABLE ... read_csv_auto` ingestion step (`120.843 ms`) dominated total runtime on a 7.56 MB file.
+- Full Comparison: See [results/comparison_report.md](results/comparison_report.md) for the 5-criteria Pandas vs DuckDB vs Polars comparison table and syntax examples.

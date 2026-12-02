@@ -461,7 +461,7 @@ def save_results_and_report(
             "  .sort('total_funding_usd', descending=True)",
             "```",
             "",
-            "**Pandas:**",
+            "Pandas:",
             "```python",
             "df[(df['amount_usd'] >= 5_000_000) & (df['year'] >= 2020)]",
             "  .groupby('city', as_index=False)",
