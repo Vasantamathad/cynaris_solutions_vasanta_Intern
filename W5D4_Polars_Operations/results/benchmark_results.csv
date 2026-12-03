@@ -1,0 +1,8 @@
+Operation,Pandas (ms),DuckDB (ms),Polars (ms),Fastest Engine
+Load CSV,99.899,164.718,26.773,Polars
+Q1: Category Revenue Summary,11.406,10.171,7.059,Polars
+Q2: Filtered City Revenue,8.905,6.781,6.388,Polars
+Q3: Top 10 Sellers,7.099,9.125,11.543,Pandas
+Q4: Year x Payment Method,9.941,10.026,11.948,Pandas
+Q5: Net Revenue & Unit Economics,35.569,7.946,11.457,DuckDB
+TOTAL (Load + 5 Queries),172.819,208.767,75.168,Polars
