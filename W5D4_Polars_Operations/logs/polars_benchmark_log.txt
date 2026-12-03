@@ -1,0 +1,9 @@
+2026-12-02 22:07:28 | INFO | Starting W5D4 Polars High-Performance DataFrame benchmark.
+2026-12-02 22:07:28 | INFO | Generated 100000-row CSV at 'E:\Cynaris_solutions\W5D4_Polars_Operations\data\ecommerce_orders_100k.csv' (7.09 MB).
+2026-12-02 22:07:28 | INFO | Running Pandas benchmark...
+2026-12-02 22:07:29 | INFO | Running DuckDB SQL benchmark...
+2026-12-02 22:07:30 | INFO | Running Polars Eager & Lazy benchmarks...
+2026-12-02 22:07:30 | INFO | Saved benchmark CSV to 'E:\Cynaris_solutions\W5D4_Polars_Operations\results\benchmark_results.csv'.
+2026-12-02 22:07:30 | INFO | Saved query outputs & lazy plan to 'E:\Cynaris_solutions\W5D4_Polars_Operations\results\query_outputs.txt'.
+2026-12-02 22:07:30 | INFO | Saved comparison report to 'E:\Cynaris_solutions\W5D4_Polars_Operations\results\comparison_report.md'.
+2026-12-02 22:07:30 | INFO | W5D4 benchmark completed successfully.
