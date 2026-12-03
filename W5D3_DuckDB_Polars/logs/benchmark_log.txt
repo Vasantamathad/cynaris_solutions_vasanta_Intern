@@ -1,0 +1,25 @@
+2026-12-01 20:29:38 | INFO | Starting W5D3 DuckDB vs Pandas vs Polars benchmark.
+2026-12-01 20:29:38 | INFO | Generated 100000-row CSV at 'E:\Cynaris_solutions\W5D3_DuckDB_Polars\data\startup_transactions_100k.csv' (7.56 MB).
+2026-12-01 20:29:38 | INFO | Running Pandas benchmark...
+2026-12-01 20:29:38 | INFO | Running DuckDB SQL benchmark...
+2026-12-01 20:29:39 | INFO | Running Polars benchmark...
+2026-12-01 20:29:39 | ERROR | W5D3 benchmark failed: No module named 'pyarrow'
+Traceback (most recent call last):
+  File "E:\Cynaris_solutions\W5D3_DuckDB_Polars\main.py", line 499, in main
+    polars_t, polars_out = run_polars_queries(csv_path)
+  File "E:\Cynaris_solutions\W5D3_DuckDB_Polars\main.py", line 346, in run_polars_queries
+    outputs[key] = res.to_pandas().to_string(index=False)
+  File "E:\Cynaris_solutions\W5D3_DuckDB_Polars\venv\lib\site-packages\polars\dataframe\frame.py", line 2594, in to_pandas
+    return self._to_pandas_without_object_columns(
+  File "E:\Cynaris_solutions\W5D3_DuckDB_Polars\venv\lib\site-packages\polars\dataframe\frame.py", line 2645, in _to_pandas_without_object_columns
+    record_batches = df._df.to_pandas()
+ModuleNotFoundError: No module named 'pyarrow'
+2026-12-01 20:31:33 | INFO | Starting W5D3 DuckDB vs Pandas vs Polars benchmark.
+2026-12-01 20:31:33 | INFO | Reusing existing 100000-row dataset at 'E:\Cynaris_solutions\W5D3_DuckDB_Polars\data\startup_transactions_100k.csv'.
+2026-12-01 20:31:33 | INFO | Running Pandas benchmark...
+2026-12-01 20:31:34 | INFO | Running DuckDB SQL benchmark...
+2026-12-01 20:31:34 | INFO | Running Polars benchmark...
+2026-12-01 20:31:34 | INFO | Saved benchmark CSV to 'E:\Cynaris_solutions\W5D3_DuckDB_Polars\results\benchmark_results.csv'.
+2026-12-01 20:31:34 | INFO | Saved query outputs to 'E:\Cynaris_solutions\W5D3_DuckDB_Polars\results\query_outputs.txt'.
+2026-12-01 20:31:34 | INFO | Saved comparison report to 'E:\Cynaris_solutions\W5D3_DuckDB_Polars\results\comparison_report.md'.
+2026-12-01 20:31:34 | INFO | W5D3 benchmark completed successfully.

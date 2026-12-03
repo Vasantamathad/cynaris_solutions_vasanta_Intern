@@ -1,0 +1,191 @@
+W5D4 Analytical Query Outputs (100,000-Row E-Commerce Orders CSV)
+Generated At: 2026-12-02 22:07:30
+==============================================================================
+
+### Q1: Category Revenue Summary
+[Polars Eager (7.059 ms)]
+      category  orders  total_revenue_inr  avg_order_inr
+   Electronics   23939        62794159.11    2623.090317
+       Fashion   22088        56146000.75    2541.923250
+Home & Kitchen   15948        40671689.29    2550.268955
+        Beauty   12059        31392302.87    2603.226044
+       Grocery   12134        30532625.56    2516.286926
+         Books    7986        21315523.45    2669.111376
+       Fitness    5846        14933395.46    2554.463815
+
+[DuckDB (10.171 ms)]
+      category  orders  total_revenue_inr  avg_order_inr
+   Electronics   23939        62794159.11    2623.090317
+       Fashion   22088        56146000.75    2541.923250
+Home & Kitchen   15948        40671689.29    2550.268955
+        Beauty   12059        31392302.87    2603.226044
+       Grocery   12134        30532625.56    2516.286926
+         Books    7986        21315523.45    2669.111376
+       Fitness    5846        14933395.46    2554.463815
+
+[Pandas (11.406 ms)]
+      category  orders  total_revenue_inr  avg_order_inr
+   Electronics   23939        62794159.11    2623.090317
+       Fashion   22088        56146000.75    2541.923250
+Home & Kitchen   15948        40671689.29    2550.268955
+        Beauty   12059        31392302.87    2603.226044
+       Grocery   12134        30532625.56    2516.286926
+         Books    7986        21315523.45    2669.111376
+       Fitness    5846        14933395.46    2554.463815
+------------------------------------------------------------------------------
+### Q2: Filtered City Revenue
+[Polars Eager (6.388 ms)]
+     city  high_value_orders  total_revenue_inr
+Bengaluru               5375        25809098.79
+   Mumbai               4581        21792635.05
+Delhi NCR               3711        17220746.66
+Hyderabad               2044         9746487.56
+     Pune               1726         8177658.11
+  Chennai               1488         7188727.99
+  Kolkata               1040         4983377.57
+   Jaipur                823         4053432.10
+
+[DuckDB (6.781 ms)]
+     city  high_value_orders  total_revenue_inr
+Bengaluru               5375        25809098.79
+   Mumbai               4581        21792635.05
+Delhi NCR               3711        17220746.66
+Hyderabad               2044         9746487.56
+     Pune               1726         8177658.11
+  Chennai               1488         7188727.99
+  Kolkata               1040         4983377.57
+   Jaipur                823         4053432.10
+
+[Pandas (8.905 ms)]
+     city  high_value_orders  total_revenue_inr
+Bengaluru               5375        25809098.79
+   Mumbai               4581        21792635.05
+Delhi NCR               3711        17220746.66
+Hyderabad               2044         9746487.56
+     Pune               1726         8177658.11
+  Chennai               1488         7188727.99
+  Kolkata               1040         4983377.57
+   Jaipur                823         4053432.10
+------------------------------------------------------------------------------
+### Q3: Top 10 Sellers
+[Polars Eager (11.543 ms)]
+  seller_id  orders  total_revenue_inr
+Seller_1015      78          351077.43
+Seller_1453      70          284190.14
+Seller_0702      78          283711.60
+Seller_1236      83          281114.55
+Seller_0955      73          280435.98
+Seller_0572      82          280031.77
+Seller_1171      65          279193.38
+Seller_0815      72          278881.52
+Seller_0877      75          275993.60
+Seller_1452      74          275069.87
+
+[DuckDB (9.125 ms)]
+  seller_id  orders  total_revenue_inr
+Seller_1015      78          351077.43
+Seller_1453      70          284190.14
+Seller_0702      78          283711.60
+Seller_1236      83          281114.55
+Seller_0955      73          280435.98
+Seller_0572      82          280031.77
+Seller_1171      65          279193.38
+Seller_0815      72          278881.52
+Seller_0877      75          275993.60
+Seller_1452      74          275069.87
+
+[Pandas (7.099 ms)]
+  seller_id  orders  total_revenue_inr
+Seller_1015      78          351077.43
+Seller_1453      70          284190.14
+Seller_0702      78          283711.60
+Seller_1236      83          281114.55
+Seller_0955      73          280435.98
+Seller_0572      82          280031.77
+Seller_1171      65          279193.38
+Seller_0815      72          278881.52
+Seller_0877      75          275993.60
+Seller_1452      74          275069.87
+------------------------------------------------------------------------------
+### Q4: Year x Payment Method
+[Polars Eager (11.948 ms)]
+ year   payment_method  orders  avg_order_inr  max_order_inr
+ 2020              UPI    7011    2598.899920       57039.06
+ 2020      Credit Card    3363    2553.468540       35501.44
+ 2020 Cash on Delivery    2442    2566.424406       77960.63
+ 2020       Debit Card    2000    2629.446855       35605.64
+ 2020           Wallet    1009    2573.138523       51813.63
+ 2020      Net Banking    1003    2589.545155       35406.77
+ 2021              UPI    7022    2563.949030       57998.07
+ 2021      Credit Card    3326    2660.711149       71319.28
+ 2021 Cash on Delivery    2310    2538.390450       31677.41
+ 2021       Debit Card    1963    2580.067458      112321.49
+ 2021      Net Banking    1002    2588.293892       30609.48
+ 2021           Wallet     991    2565.315843       64717.32
+
+[DuckDB (10.026 ms)]
+ year   payment_method  orders  avg_order_inr  max_order_inr
+ 2020              UPI    7011    2598.899920       57039.06
+ 2020      Credit Card    3363    2553.468540       35501.44
+ 2020 Cash on Delivery    2442    2566.424406       77960.63
+ 2020       Debit Card    2000    2629.446855       35605.64
+ 2020           Wallet    1009    2573.138523       51813.63
+ 2020      Net Banking    1003    2589.545155       35406.77
+ 2021              UPI    7022    2563.949030       57998.07
+ 2021      Credit Card    3326    2660.711149       71319.28
+ 2021 Cash on Delivery    2310    2538.390450       31677.41
+ 2021       Debit Card    1963    2580.067458      112321.49
+ 2021      Net Banking    1002    2588.293892       30609.48
+ 2021           Wallet     991    2565.315843       64717.32
+
+[Pandas (9.941 ms)]
+ year   payment_method  orders  avg_order_inr  max_order_inr
+ 2020              UPI    7011    2598.899920       57039.06
+ 2020      Credit Card    3363    2553.468540       35501.44
+ 2020 Cash on Delivery    2442    2566.424406       77960.63
+ 2020       Debit Card    2000    2629.446855       35605.64
+ 2020           Wallet    1009    2573.138523       51813.63
+ 2020      Net Banking    1003    2589.545155       35406.77
+ 2021              UPI    7022    2563.949030       57998.07
+ 2021      Credit Card    3326    2660.711149       71319.28
+ 2021 Cash on Delivery    2310    2538.390450       31677.41
+ 2021       Debit Card    1963    2580.067458      112321.49
+ 2021      Net Banking    1002    2588.293892       30609.48
+ 2021           Wallet     991    2565.315843       64717.32
+------------------------------------------------------------------------------
+### Q5: Net Revenue & Unit Economics
+[Polars Eager (11.457 ms)]
+      category  avg_net_revenue_inr  avg_rev_per_unit
+         Books          2441.105641        928.143388
+   Electronics          2404.680623        904.355885
+        Beauty          2383.421477        893.881041
+       Fitness          2342.355428        867.368592
+Home & Kitchen          2335.788333        859.337883
+
+[DuckDB (7.946 ms)]
+      category  avg_net_revenue_inr  avg_rev_per_unit
+         Books          2441.105641        928.143388
+   Electronics          2404.680623        904.355885
+        Beauty          2383.421477        893.881041
+       Fitness          2342.355428        867.368592
+Home & Kitchen          2335.788333        859.337883
+
+[Pandas (35.569 ms)]
+      category  avg_net_revenue_inr  avg_rev_per_unit
+         Books          2441.105641        928.143388
+   Electronics          2404.680623        904.355885
+        Beauty          2383.421477        893.881041
+       Fitness          2342.355428        867.368592
+Home & Kitchen          2335.788333        859.337883
+------------------------------------------------------------------------------
+### Polars Lazy API Showcase (scan_csv -> optimized query plan)
+End-to-End Execution Time: 15.737 ms
+SORT BY [descending: [true]] [col("total_revenue_inr")]
+  AGGREGATE[maintain_order: false]
+    [len().alias("high_value_orders"), col("order_amount_inr").sum().alias("total_revenue_inr")] BY [col("city")]
+    FROM
+    simple π 2/2 ["city", "order_amount_inr"]
+      Csv SCAN [E:/Cynaris_solutions/W5D4_Polars_Operations/data/ecommerce_orders_100k.csv]
+      PROJECT 3/10 COLUMNS
+      SELECTION: (col("order_amount_inr") >= 2000.0) & (col("year") >= 2023)
+      ESTIMATED ROWS: 104685
