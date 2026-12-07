@@ -1,0 +1,61 @@
+{
+  "qa": [
+    {
+      "id": "qa-48e7f0b53a",
+      "question": "What is the total realized revenue and gross profit in INR across all export orders?",
+      "sql": "SELECT COUNT(*) AS total_orders, ROUND(SUM(order_value_inr_realized), 2) AS total_revenue_inr, ROUND(SUM(gross_profit_inr), 2) AS total_gross_profit_inr FROM fct_export_orders;"
+    },
+    {
+      "id": "qa-d8f70fb227",
+      "question": "Which product category generated the highest realized revenue in INR?",
+      "sql": "SELECT p.category, COUNT(*) AS orders, ROUND(SUM(o.order_value_inr_realized), 2) AS total_revenue_inr FROM fct_export_orders AS o JOIN dim_products AS p ON o.product_id = p.product_id GROUP BY p.category ORDER BY total_revenue_inr DESC LIMIT 1;"
+    },
+    {
+      "id": "qa-1f30a76703",
+      "question": "Show total FX gain or loss in INR by settlement currency.",
+      "sql": "SELECT settlement_currency, COUNT(*) AS orders, ROUND(SUM(fx_gain_loss_inr), 2) AS net_fx_gain_loss_inr FROM fct_export_orders GROUP BY settlement_currency ORDER BY net_fx_gain_loss_inr DESC;"
+    },
+    {
+      "id": "qa-977ab5f293",
+      "question": "What is the order count and average transit days by Indian origin port?",
+      "sql": "SELECT origin_port, COUNT(*) AS orders, ROUND(AVG(transit_days), 2) AS avg_transit_days FROM fct_export_orders GROUP BY origin_port ORDER BY orders DESC;"
+    },
+    {
+      "id": "qa-de4350c56b",
+      "question": "Compare Sea Freight and Air Cargo on order count and average shipping cost in INR.",
+      "sql": "SELECT shipping_mode, COUNT(*) AS orders, ROUND(AVG(shipping_cost_inr), 2) AS avg_shipping_cost_inr FROM fct_export_orders GROUP BY shipping_mode ORDER BY orders DESC;"
+    }
+  ],
+  "ddl": [
+    {
+      "id": "ddl-6dd39ad115",
+      "ddl": "CREATE TABLE dim_countries (\n        country_name TEXT PRIMARY KEY,\n        country_code TEXT NOT NULL,\n        region TEXT NOT NULL,\n        default_currency TEXT NOT NULL,\n        base_fx_rate REAL NOT NULL\n    );"
+    },
+    {
+      "id": "ddl-a548629cc3",
+      "ddl": "CREATE TABLE dim_customers (\n        customer_id TEXT PRIMARY KEY,\n        company_name TEXT NOT NULL,\n        country TEXT NOT NULL,\n        country_code TEXT NOT NULL,\n        region TEXT NOT NULL,\n        settlement_currency TEXT NOT NULL,\n        preferred_port TEXT NOT NULL,\n        client_tier TEXT NOT NULL,\n        payment_terms TEXT NOT NULL,\n        credit_limit_usd REAL NOT NULL,\n        reliability_score_pct REAL NOT NULL,\n        onboarding_date TEXT NOT NULL\n    );"
+    },
+    {
+      "id": "ddl-21417b5088",
+      "ddl": "CREATE TABLE dim_products (\n        product_id TEXT PRIMARY KEY,\n        product_name TEXT NOT NULL,\n        category TEXT NOT NULL,\n        hs_code TEXT NOT NULL,\n        unit_cost_inr REAL NOT NULL,\n        base_price_usd REAL NOT NULL,\n        export_incentive_rate REAL NOT NULL,\n        requires_special_license INTEGER NOT NULL,\n        unit_weight_kg REAL NOT NULL\n    );"
+    },
+    {
+      "id": "ddl-a5e47f0bcf",
+      "ddl": "CREATE TABLE fct_export_orders (\n        order_id TEXT PRIMARY KEY,\n        order_date TEXT NOT NULL,\n        customer_id TEXT NOT NULL,\n        product_id TEXT NOT NULL,\n        order_quantity INTEGER NOT NULL,\n        settlement_currency TEXT NOT NULL,\n        order_value_inr_booked REAL NOT NULL,\n        order_value_inr_realized REAL NOT NULL,\n        fx_gain_loss_inr REAL NOT NULL,\n        shipping_mode TEXT NOT NULL,\n        origin_port TEXT NOT NULL,\n        destination_country TEXT NOT NULL,\n        transit_days INTEGER,\n        shipment_status TEXT NOT NULL,\n        compliance_status TEXT NOT NULL,\n        compliance_flag_type TEXT NOT NULL,\n        total_cost_inr REAL NOT NULL,\n        gross_profit_inr REAL NOT NULL,\n        profit_margin_pct REAL NOT NULL\n    );"
+    }
+  ],
+  "doc": [
+    {
+      "id": "doc-3462460bfd",
+      "documentation": "TradeSight Export Analytics tracks Indian B2B export orders from Chennai Port (INMAA), Kattupalli Port (INKAT), and Ennore Port (INENR). All INR revenue metrics should sum `order_value_inr_realized` and gross profit metrics should sum `gross_profit_inr`."
+    },
+    {
+      "id": "doc-f6fa877f37",
+      "documentation": "Use `fct_export_orders` joined with `dim_customers` on `customer_id` for `company_name`, `client_tier`, and `region`, and joined with `dim_products` on `product_id` for `product_name` and `category`."
+    },
+    {
+      "id": "doc-f200548052",
+      "documentation": "Compliance exceptions have `compliance_status = 'Exception Flagged'`. Customs holds have `shipment_status = 'Customs Hold / Delayed'`."
+    }
+  ]
+}
