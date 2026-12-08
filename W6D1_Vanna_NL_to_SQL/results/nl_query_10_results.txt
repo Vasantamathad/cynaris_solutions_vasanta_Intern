@@ -1,0 +1,115 @@
+W6D1: Vanna NL-to-SQL — 10 Natural Language Query Outputs & Verification
+Generated At: 2026-12-06 20:09:04
+
+NL-01: List total realized revenue and order count for each product category ordered by revenue descending.
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT p.category, COUNT(o.order_id) AS orders, ROUND(SUM(o.order_value_inr_realized), 2) AS total_revenue_inr, ROUND(AVG(o.profit_margin_pct), 2) AS avg_margin_pct FROM fct_export_orders AS o JOIN dim_products AS p ON o.product_id = p.product_id GROUP BY p.category ORDER BY total_revenue_inr DESC;
+           category  orders  total_revenue_inr  avg_margin_pct
+  Engineering Goods     278       981078143.27           27.87
+ Textiles & Apparel     243       351418220.77           30.54
+    Pharmaceuticals     241       212825562.81           30.93
+      Agri & Spices     248       111703081.03           32.05
+Specialty Chemicals     240        67115485.81           30.92
+
+NL-02: Which top 5 destination countries delivered the highest gross profit in INR?
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT destination_country, COUNT(*) AS orders, ROUND(SUM(gross_profit_inr), 2) AS total_gross_profit_inr FROM fct_export_orders GROUP BY destination_country ORDER BY total_gross_profit_inr DESC LIMIT 5;
+destination_country  orders  total_gross_profit_inr
+              Japan     109             52801619.80
+          Singapore     116             49387218.30
+        Netherlands     106             47347065.04
+      United States     119             46895802.45
+       South Africa     110             46550177.66
+       
+NL-03: What is the compliance exception rate percentage by Indian origin port?
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT origin_port, COUNT(*) AS total_orders, ROUND(AVG(CASE WHEN compliance_status = 'Exception Flagged' THEN 100.0 ELSE 0.0 END), 2) AS compliance_exception_rate_pct FROM fct_export_orders GROUP BY origin_port ORDER BY compliance_exception_rate_pct DESC;
+            origin_port  total_orders  compliance_exception_rate_pct
+Kattupalli Port (INKAT)           413                          17.43
+    Ennore Port (INENR)           442                          15.16
+   Chennai Port (INMAA)           395                          14.94
+
+NL-04: Show net FX gain or loss in INR for each settlement currency from lowest to highest.
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT settlement_currency, COUNT(*) AS orders, ROUND(SUM(fx_gain_loss_inr), 2) AS net_fx_gain_loss_inr FROM fct_export_orders GROUP BY settlement_currency ORDER BY net_fx_gain_loss_inr ASC;
+settlement_currency  orders  net_fx_gain_loss_inr
+                EUR     289           -1307524.42
+                SAR     100            -566349.94
+                SGD     116            -519560.36
+                CAD     105            -158701.14
+                USD     119               8380.30
+                JPY     109              69413.88
+                GBP     103             124811.02
+                AED      99             336413.40
+                ZAR     110             344158.72
+                AUD     100             438907.87
+
+NL-05: Which top 5 customers by company name generated the highest realized revenue in INR?
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT c.company_name, c.country, COUNT(o.order_id) AS orders, ROUND(SUM(o.order_value_inr_realized), 2) AS total_revenue_inr FROM fct_export_orders AS o JOIN dim_customers AS c ON o.customer_id = c.customer_id GROUP BY c.company_name, c.country ORDER BY total_revenue_inr DESC LIMIT 5;
+               company_name       country  orders  total_revenue_inr
+   Aussie Bulk Distributors         Japan      41        90619121.08
+      Sharjah Trading House  South Africa      36        80255994.50
+       Lyon Precision Tools   Netherlands      37        78327661.50
+       Gold Coast Merchants     Singapore      37        71542429.91
+East Asia Freight Logistics United States      25        57846321.46
+
+NL-06: Compare Sea Freight and Air Cargo on average transit days and average profit margin percentage.
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT shipping_mode, COUNT(*) AS orders, ROUND(AVG(transit_days), 2) AS avg_transit_days, ROUND(AVG(profit_margin_pct), 2) AS avg_profit_margin_pct FROM fct_export_orders GROUP BY shipping_mode ORDER BY orders DESC;
+shipping_mode  orders  avg_transit_days  avg_profit_margin_pct
+  Sea Freight    1031             25.80                  30.94
+    Air Cargo     219              7.02                  27.83
+
+NL-07: How many orders and total gross profit came from each client tier?
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT c.client_tier, COUNT(o.order_id) AS orders, ROUND(SUM(o.gross_profit_inr), 2) AS total_gross_profit_inr, ROUND(AVG(o.profit_margin_pct), 2) AS avg_margin_pct FROM fct_export_orders AS o JOIN dim_customers AS c ON o.customer_id = c.customer_id GROUP BY c.client_tier ORDER BY total_gross_profit_inr DESC;
+        client_tier  orders  total_gross_profit_inr  avg_margin_pct
+Tier 2 - Enterprise     366            161280871.72           30.47
+ Tier 1 - Strategic     394            139445351.87           30.32
+    Tier 4 - Growth     254            120154045.41           30.43
+Tier 3 - Mid-Market     236             73850618.74           30.36
+
+NL-08: List the top 5 products by total units sold along with their category.
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT p.product_name, p.category, SUM(o.order_quantity) AS total_units_sold, ROUND(SUM(o.order_value_inr_realized), 2) AS total_revenue_inr FROM fct_export_orders AS o JOIN dim_products AS p ON o.product_id = p.product_id GROUP BY p.product_name, p.category ORDER BY total_units_sold DESC LIMIT 5;
+                              product_name        category  total_units_sold  total_revenue_inr
+       Ciprofloxacin Hydrochloride Tablets Pharmaceuticals            165057         5571587.66
+           Paracetamol API Powder (USP/BP) Pharmaceuticals            139352        95405481.77
+Sterile Surgical Nitrile Gloves (Pack 100) Pharmaceuticals            127251        99618677.66
+       Omeprazole Delayed-Release Capsules Pharmaceuticals            125010         5364538.29
+       Disposable Infusion Sets (Grade IV) Pharmaceuticals            123394         6865277.43
+
+NL-09: What is the monthly order count and realized revenue in INR ordered chronologically?
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT SUBSTR(order_date, 1, 7) AS order_month, COUNT(*) AS orders, ROUND(SUM(order_value_inr_realized), 2) AS total_revenue_inr FROM fct_export_orders GROUP BY order_month ORDER BY order_month ASC;
+order_month  orders  total_revenue_inr
+    2025-01      80        96365337.62
+    2025-02      76       113333519.56
+    2025-03      96       101397624.48
+    2025-04      97       148528963.90
+    2025-05      79       103276126.46
+    2025-06      90       122152622.34
+    2025-07     101       111913456.03
+    2025-08      82       102497477.14
+    2025-09     100       158401794.07
+    2025-10      90       104919932.47
+    2025-11      92       129268817.19
+    2025-12      92       184418275.37
+    2026-01      84       125721080.18
+    2026-02      91       121945466.88
+
+NL-10: Which orders are Customs Hold / Delayed and what are their destination countries and compliance flag types?
+Mode: Vanna RAG + Deterministic SQL Synthesizer | Verification: PASS
+Generated SQL: SELECT order_id, origin_port, destination_country, compliance_flag_type, compliance_delay_days FROM fct_export_orders WHERE shipment_status = 'Customs Hold / Delayed' ORDER BY compliance_delay_days DESC, order_id ASC LIMIT 10;
+     order_id             origin_port destination_country                         compliance_flag_type  compliance_delay_days
+ORD-2025-1059    Chennai Port (INMAA)               Japan                      Customs Inspection Hold                     12
+ORD-2025-1066     Ennore Port (INENR)           Singapore Fumigation / Phytosanitary Certificate Delay                     12
+ORD-2025-1164 Kattupalli Port (INKAT)      United Kingdom                  Country Sanctions Screening                     12
+ORD-2025-1287 Kattupalli Port (INKAT)               Japan                     Documentation Incomplete                     12
+ORD-2025-1346    Chennai Port (INMAA)         Netherlands Fumigation / Phytosanitary Certificate Delay                     12
+ORD-2025-1349 Kattupalli Port (INKAT)           Australia                     Documentation Incomplete                     12
+ORD-2025-1354 Kattupalli Port (INKAT)              Canada                          HS Code Discrepancy                     12
+ORD-2025-1359     Ennore Port (INENR)      United Kingdom                            Tariff Rate Query                     12
+ORD-2025-1466 Kattupalli Port (INKAT)               Japan                     Documentation Incomplete                     12
+ORD-2025-1479 Kattupalli Port (INKAT)        Saudi Arabia                            Tariff Rate Query                     12

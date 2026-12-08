@@ -1,0 +1,4 @@
+2026-12-06 20:09:04 | INFO | Starting W6D1 Vanna NL-to-SQL setup and verification.
+2026-12-06 20:09:04 | INFO | Vanna connected to 'E:\Cynaris_solutions\W6D1_Vanna_NL_to_SQL\data\tradesight.db' and trained on 12 total items (5 Q&A pairs).
+2026-12-06 20:09:04 | INFO | CIA Endpoint /health -> 200 | POST /cia/sql-analyst -> 200 (5 rows returned).
+2026-12-06 20:09:04 | INFO | Verification complete: 10/10 NL queries matched manual SQL.
