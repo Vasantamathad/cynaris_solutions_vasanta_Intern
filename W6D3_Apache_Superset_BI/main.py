@@ -13,6 +13,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 import pandas as pd
 import seaborn as sns
 
@@ -71,11 +72,11 @@ def load_raw_records() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list
             raise FileNotFoundError(f"Required raw CSV not found: {src}")
 
     with RAW_CUSTOMERS.open("r", encoding="utf-8-sig") as f:
-        customers = list(csv.DictReader(f))
+        customers: list[dict[str, Any]] = [dict(row) for row in csv.DictReader(f)]
     with RAW_PRODUCTS.open("r", encoding="utf-8-sig") as f:
-        products = list(csv.DictReader(f))
+        products: list[dict[str, Any]] = [dict(row) for row in csv.DictReader(f)]
     with RAW_ORDERS.open("r", encoding="utf-8-sig") as f:
-        orders = list(csv.DictReader(f))
+        orders: list[dict[str, Any]] = [dict(row) for row in csv.DictReader(f)]
 
     for c in customers:
         c["credit_limit_usd"] = float(c["credit_limit_usd"])
@@ -370,7 +371,7 @@ def export_dashboard_pngs(
 
     ax_kpi = fig.add_subplot(gs[0, :])
     ax_kpi.axis("off")
-    ax_kpi.add_patch(plt.Rectangle((0.02, 0.08), 0.96, 0.84, facecolor="#1E293B", edgecolor="#334155", linewidth=1.5))
+    ax_kpi.add_patch(Rectangle((0.02, 0.08), 0.96, 0.84, facecolor="#1E293B", edgecolor="#334155", linewidth=1.5))
     ax_kpi.text(
         0.5,
         0.60,
@@ -418,7 +419,7 @@ def export_dashboard_pngs(
     ax_tbl.axis("off")
     ax_tbl.set_title("4. TABLE: Origin Port x Shipping Mode SLA Summary", fontweight="bold", pad=8)
     tbl1 = ax_tbl.table(
-        cellText=df_tbl[["origin_port", "shipping_mode", "orders", "revenue_inr_cr", "on_time_pct", "compliance_exception_pct"]].values,
+        cellText=df_tbl[["origin_port", "shipping_mode", "orders", "revenue_inr_cr", "on_time_pct", "compliance_exception_pct"]].astype(str).values.tolist(),
         colLabels=["Origin Port", "Mode", "Orders", "Rev (Cr)", "On-Time %", "Excep %"],
         colWidths=[0.32, 0.16, 0.12, 0.13, 0.14, 0.13],
         loc="center",
@@ -453,20 +454,20 @@ def export_dashboard_pngs(
     ]
     for idx, (label, val, sub, bg, fg) in enumerate(kpi_cards):
         x0 = 0.01 + idx * 0.247
-        ax2_kpi.add_patch(plt.Rectangle((x0, 0.06), 0.232, 0.88, facecolor=bg, edgecolor="#475569", linewidth=1.2))
+        ax2_kpi.add_patch(Rectangle((x0, 0.06), 0.232, 0.88, facecolor=bg, edgecolor="#475569", linewidth=1.2))
         ax2_kpi.text(x0 + 0.116, 0.74, label, ha="center", va="center", fontsize=8.5, fontweight="bold", color="#CBD5E1")
         ax2_kpi.text(x0 + 0.116, 0.46, val, ha="center", va="center", fontsize=17, fontweight="bold", color=fg)
         ax2_kpi.text(x0 + 0.116, 0.18, sub, ha="center", va="center", fontsize=8.5, color="#E2E8F0")
 
     # Bar chart with direct data labels + margin % annotations
     ax2_bar = fig2.add_subplot(gs2[1, 0])
-    bars = sns.barplot(data=df_bar, x="product_category", y="realized_revenue_inr_cr", palette="Blues_d", hue="product_category", legend=False, ax=ax2_bar)
-    for bar, (_, row) in zip(bars.patches, df_bar.iterrows()):
-        h = bar.get_height()
+    sns.barplot(data=df_bar, x="product_category", y="realized_revenue_inr_cr", palette="Blues_d", hue="product_category", legend=False, ax=ax2_bar)
+    for idx, (_, row) in enumerate(df_bar.reset_index(drop=True).iterrows()):
+        h = float(row["realized_revenue_inr_cr"])
         ax2_bar.text(
-            bar.get_x() + bar.get_width() / 2.0,
+            idx,
             h + 1.5,
-            f"{h:.1f} Cr\n({row['avg_margin_pct']:.1f}%)",
+            f"{h:.1f} Cr\n({float(row['avg_margin_pct']):.1f}%)",
             ha="center",
             va="bottom",
             fontsize=8,
@@ -498,7 +499,7 @@ def export_dashboard_pngs(
         ignore_index=True,
     )
     ax2_pie = fig2.add_subplot(gs2[2, 0])
-    wedges, texts, autotexts = ax2_pie.pie(
+    ax2_pie.pie(
         pie_df_grouped["realized_revenue_inr_cr"],
         labels=pie_df_grouped["settlement_currency"],
         autopct="%1.1f%%",
@@ -515,7 +516,7 @@ def export_dashboard_pngs(
     ax2_tbl.set_title("4. TABLE: Origin Port SLA (Red Highlight >= 16% Exception Rate)", fontweight="bold", pad=8)
     tbl_cols = ["origin_port", "shipping_mode", "orders", "revenue_inr_cr", "avg_transit_days", "on_time_pct", "compliance_exception_pct"]
     tbl2 = ax2_tbl.table(
-        cellText=df_tbl[tbl_cols].values,
+        cellText=df_tbl[tbl_cols].astype(str).values.tolist(),
         colLabels=["Origin Port", "Mode", "Orders", "Rev (Cr)", "Transit (d)", "On-Time %", "Excep %"],
         colWidths=[0.30, 0.14, 0.10, 0.11, 0.12, 0.12, 0.11],
         loc="center",
@@ -554,7 +555,7 @@ def write_summary_report(results: dict[str, pd.DataFrame], logger: logging.Logge
         "",
     ]
     for name, df in results.items():
-        sections.extend([f"### `{name}`", "", df.to_markdown(index=False), ""])
+        sections.extend([f"### `{name}`", "", str(df.to_markdown(index=False)), ""])
 
     BI_SUMMARY_MD.write_text("\n".join(sections), encoding="utf-8")
     if logger:
