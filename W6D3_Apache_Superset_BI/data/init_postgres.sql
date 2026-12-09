@@ -1,4 +1,4 @@
--- Auto-generated PostgreSQL initialization script for Superset W6D3
+Auto-generated PostgreSQL initialization script for Superset W6D3
 CREATE TABLE IF NOT EXISTS dim_countries (
         country_name VARCHAR(100) PRIMARY KEY,
         country_code VARCHAR(10) NOT NULL,
