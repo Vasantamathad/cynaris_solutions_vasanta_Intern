@@ -1,0 +1,18 @@
+2026-12-09 15:27:36 | INFO | Starting W6D3 Apache Superset BI Dashboard pipeline.
+2026-12-09 15:27:36 | INFO | Built SQLite DB 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\data\tradesight.db' and PostgreSQL Docker seed 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\data\init_postgres.sql'.
+2026-12-09 15:27:36 | INFO | Executed 5 Superset BI SQL queries and saved CSV results to 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\sql_results'.
+2026-12-09 15:27:37 | INFO | Exported dashboard PNGs: 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\tradesight_bi_dashboard_v1.png' and 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\tradesight_bi_dashboard_v2_improved.png'.
+2026-12-09 15:27:37 | INFO | Saved BI SQL summary to 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\bi_sql_summary.md'.
+2026-12-09 15:27:37 | INFO | W6D3 BI Dashboard pipeline completed cleanly.
+2026-12-09 15:29:51 | INFO | Starting W6D3 Apache Superset BI Dashboard pipeline.
+2026-12-09 15:29:51 | INFO | Built SQLite DB 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\data\tradesight.db' and PostgreSQL Docker seed 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\data\init_postgres.sql'.
+2026-12-09 15:29:51 | INFO | Executed 5 Superset BI SQL queries and saved CSV results to 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\sql_results'.
+2026-12-09 15:29:52 | INFO | Exported dashboard PNGs: 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\tradesight_bi_dashboard_v1.png' and 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\tradesight_bi_dashboard_v2_improved.png'.
+2026-12-09 15:29:52 | INFO | Saved BI SQL summary to 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\bi_sql_summary.md'.
+2026-12-09 15:29:52 | INFO | W6D3 BI Dashboard pipeline completed cleanly.
+2026-12-09 15:49:54 | INFO | Starting W6D3 Apache Superset BI Dashboard pipeline.
+2026-12-09 15:49:55 | INFO | Built SQLite DB 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\data\tradesight.db' and PostgreSQL Docker seed 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\data\init_postgres.sql'.
+2026-12-09 15:49:55 | INFO | Executed 5 Superset BI SQL queries and saved CSV results to 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\sql_results'.
+2026-12-09 15:49:56 | INFO | Exported dashboard PNGs: 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\tradesight_bi_dashboard_v1.png' and 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\tradesight_bi_dashboard_v2_improved.png'.
+2026-12-09 15:49:56 | INFO | Saved BI SQL summary to 'E:\Cynaris_solutions\W6D3_Apache_Superset_BI\results\bi_sql_summary.md'.
+2026-12-09 15:49:56 | INFO | W6D3 BI Dashboard pipeline completed cleanly.
