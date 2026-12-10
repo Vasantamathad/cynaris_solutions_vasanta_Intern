@@ -1,0 +1,52 @@
+# Local Apache Superset + TradeSight Executive PostgreSQL stack for W6D4.
+services:
+  exec_db:
+    image: postgres:15-alpine
+    container_name: w6d4_tradesight_exec_pg
+    environment:
+      POSTGRES_USER: ${ANALYTICS_DB_USER:-analytics}
+      POSTGRES_PASSWORD: ${ANALYTICS_DB_PASSWORD:-analytics}
+      POSTGRES_DB: ${ANALYTICS_DB_NAME:-tradesight_exec}
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./data/init_postgres_exec.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analytics -d tradesight_exec"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  superset:
+    image: apache/superset:4.0.2
+    container_name: w6d4_superset_exec
+    depends_on:
+      exec_db:
+        condition: service_healthy
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-local-dev-superset-secret-change-me}
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./data:/app/tradesight_data:ro
+      - superset_home:/app/superset_home
+    command: >
+      /bin/sh -c "
+        superset db upgrade &&
+        superset fab create-admin
+          --username admin
+          --firstname Vasanta
+          --lastname Intern
+          --email admin@tradesight.local
+          --password admin || true &&
+        superset init &&
+        /usr/bin/run-server.sh
+      "
+
+volumes:
+  postgres_data:
+  superset_home:
+

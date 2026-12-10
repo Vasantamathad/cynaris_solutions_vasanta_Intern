@@ -1,0 +1,4 @@
+fx_exposure_tier,orders,net_fx_inr_lakhs,avg_abs_drift_pct
+Moderate Volatility (1-3%),684,-18.11,2.012
+Stable (<1%),417,0.94,0.411
+High Volatility (>3%),149,4.86,3.26

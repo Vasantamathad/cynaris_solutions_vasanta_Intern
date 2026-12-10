@@ -1,0 +1,69 @@
+{
+  "qa": [
+    {
+      "id": "qa-373ce3a8fd",
+      "question": "Show the headline C-suite KPI summary of total orders, realized revenue in Cr, gross profit in Cr, margin %, and net FX impact in Lakhs.",
+      "sql": "SELECT * FROM vw_c_suite_kpis;"
+    },
+    {
+      "id": "qa-8a249bcb70",
+      "question": "Which product categories generate the highest realized revenue and gross profit in INR crores?",
+      "sql": "SELECT product_category, orders, realized_revenue_inr_cr, gross_profit_inr_cr, avg_margin_pct FROM vw_category_executive ORDER BY realized_revenue_inr_cr DESC;"
+    },
+    {
+      "id": "qa-a8d3bf0913",
+      "question": "Show monthly realized revenue and gross profit in INR crores ordered chronologically.",
+      "sql": "SELECT SUBSTR(CAST(order_date AS TEXT), 1, 7) AS order_month, COUNT(order_id) AS orders, ROUND(CAST(SUM(order_value_inr_realized) / 10000000.0 AS NUMERIC), 2) AS realized_revenue_inr_cr, ROUND(CAST(SUM(gross_profit_inr) / 10000000.0 AS NUMERIC), 2) AS gross_profit_inr_cr FROM fct_export_orders GROUP BY order_month ORDER BY order_month ASC;"
+    },
+    {
+      "id": "qa-a337130488",
+      "question": "Compare settlement currency realized revenue in Cr and net FX gain or loss in Lakhs.",
+      "sql": "SELECT settlement_currency, COUNT(*) AS orders, ROUND(CAST(SUM(order_value_inr_realized) / 10000000.0 AS NUMERIC), 2) AS realized_revenue_inr_cr, ROUND(CAST(SUM(fx_gain_loss_inr) / 100000.0 AS NUMERIC), 2) AS net_fx_inr_lakhs FROM fct_export_orders GROUP BY settlement_currency ORDER BY realized_revenue_inr_cr DESC;"
+    },
+    {
+      "id": "qa-6ea22d16b3",
+      "question": "Summarize compliance exception rate % and average transit days by Indian origin port.",
+      "sql": "SELECT origin_port, COUNT(*) AS orders, ROUND(CAST(AVG(transit_days) AS NUMERIC), 2) AS avg_transit_days, ROUND(CAST(AVG(CASE WHEN compliance_status = 'Exception Flagged' THEN 100.0 ELSE 0.0 END) AS NUMERIC), 2) AS compliance_exception_pct FROM fct_export_orders GROUP BY origin_port ORDER BY compliance_exception_pct DESC;"
+    }
+  ],
+  "ddl": [
+    {
+      "id": "ddl-6dd39ad115",
+      "ddl": "CREATE TABLE dim_countries (\n        country_name TEXT PRIMARY KEY,\n        country_code TEXT NOT NULL,\n        region TEXT NOT NULL,\n        default_currency TEXT NOT NULL,\n        base_fx_rate REAL NOT NULL\n    );"
+    },
+    {
+      "id": "ddl-ba28e9d634",
+      "ddl": "CREATE TABLE dim_customers (\n        customer_id TEXT PRIMARY KEY,\n        company_name TEXT NOT NULL,\n        country TEXT NOT NULL,\n        region TEXT NOT NULL,\n        client_tier TEXT NOT NULL,\n        payment_terms TEXT NOT NULL,\n        credit_limit_usd REAL NOT NULL,\n        reliability_score_pct REAL NOT NULL\n    );"
+    },
+    {
+      "id": "ddl-523cc380c9",
+      "ddl": "CREATE TABLE dim_products (\n        product_id TEXT PRIMARY KEY,\n        product_name TEXT NOT NULL,\n        category TEXT NOT NULL,\n        export_incentive_rate REAL NOT NULL,\n        requires_special_license INTEGER NOT NULL\n    );"
+    },
+    {
+      "id": "ddl-ac0c974c0e",
+      "ddl": "CREATE TABLE fct_export_orders (\n        order_id TEXT PRIMARY KEY,\n        order_date TEXT NOT NULL,\n        customer_id TEXT NOT NULL,\n        product_id TEXT NOT NULL,\n        order_quantity INTEGER NOT NULL,\n        settlement_currency TEXT NOT NULL,\n        order_value_inr_realized REAL NOT NULL,\n        fx_gain_loss_inr REAL NOT NULL,\n        fx_exposure_tier TEXT NOT NULL,\n        shipping_mode TEXT NOT NULL,\n        origin_port TEXT NOT NULL,\n        destination_country TEXT NOT NULL,\n        transit_days INTEGER,\n        shipment_status TEXT NOT NULL,\n        compliance_status TEXT NOT NULL,\n        compliance_delay_days INTEGER NOT NULL,\n        gross_profit_inr REAL NOT NULL,\n        profit_margin_pct REAL NOT NULL,\n        margin_tier TEXT NOT NULL\n    );"
+    },
+    {
+      "id": "ddl-e140b9d603",
+      "ddl": "CREATE VIEW vw_c_suite_kpis AS\n    SELECT total_orders, realized_revenue_inr_cr, gross_profit_inr_cr,\n           avg_margin_pct, net_fx_impact_inr_lakhs, on_time_delivery_pct\n    FROM fct_export_orders;"
+    }
+  ],
+  "doc": [
+    {
+      "id": "doc-0ad92c8795",
+      "documentation": "Executive Reporting Units: Express portfolio revenue and gross profit in INR Crores (`SUM(col) / 10000000.0`) and FX variance in INR Lakhs (`SUM(fx_gain_loss_inr) / 100000.0`)."
+    },
+    {
+      "id": "doc-fba4502b35",
+      "documentation": "Superset Chart Pairing: Use single-row KPI views (`vw_c_suite_kpis`) for Big Number cards, monthly/quarterly series for Line charts, 3-8 categories for Bar/Pie charts, and operational matrices for Table charts."
+    },
+    {
+      "id": "doc-ec0054d5ad",
+      "documentation": "Export Incentive Formula: Compute RoDTEP/Drawback incentive benefit using `o.order_value_inr_realized * p.export_incentive_rate` joined to `dim_products`."
+    },
+    {
+      "id": "doc-5de8a5e1ea",
+      "documentation": "Operational Risk: `compliance_status = 'Exception Flagged'` indicates customs/regulatory exceptions; `shipment_status = 'Delivered On-Time'` over non-null `actual_delivery_date` gives on-time SLA %."
+    }
+  ]
+}

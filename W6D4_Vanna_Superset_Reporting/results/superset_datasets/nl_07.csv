@@ -1,0 +1,7 @@
+origin_port,shipping_mode,orders,revenue_inr_cr,avg_transit_days,compliance_exception_pct
+Chennai Port (INMAA),Sea Freight,334,43.42,25.22,15.87
+Chennai Port (INMAA),Air Cargo,61,6.17,6.74,9.84
+Ennore Port (INENR),Sea Freight,360,52.93,25.93,16.94
+Ennore Port (INENR),Air Cargo,82,6.86,6.9,7.32
+Kattupalli Port (INKAT),Sea Freight,337,56.31,26.22,17.51
+Kattupalli Port (INKAT),Air Cargo,76,6.72,7.39,17.11
