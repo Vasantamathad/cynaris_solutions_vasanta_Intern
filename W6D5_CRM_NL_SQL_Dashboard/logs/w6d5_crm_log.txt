@@ -1,0 +1,4 @@
+2026-12-10 21:04:29 | INFO | Starting W6D5 Week 6 Project: NL SQL Dashboard on CRM Data.
+2026-12-10 21:04:29 | INFO | Vanna connected to 'E:\Cynaris_solutions\W6D5_CRM_NL_SQL_Dashboard\data\indian_crm.db' and trained on 14 total items (5 Q&A pairs).
+2026-12-10 21:04:30 | INFO | CIA Endpoints: /health -> 200 | /dashboard -> 200 | POST /cia/sql-analyst -> 200 (7 rows).
+2026-12-10 21:04:30 | INFO | W6D5 verification complete: 10/10 CRM NL queries matched manual SQL.
