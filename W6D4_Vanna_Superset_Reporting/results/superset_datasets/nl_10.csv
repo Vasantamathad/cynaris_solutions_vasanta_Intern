@@ -1,0 +1,4 @@
+margin_tier,orders,realized_revenue_inr_cr,avg_margin_pct
+High Margin (>=30%),704,68.55,33.96
+Standard Margin (25-30%),371,63.69,27.84
+Compressed Margin (<25%),175,40.17,21.46

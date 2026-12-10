@@ -1,0 +1,108 @@
+W6D4: Vanna + Superset Executive Reporting — 10 Query Outputs & Verification
+Generated At: 2026-12-10 20:45:08
+==============================================================================
+
+### NL-01: Show realized revenue, gross profit in Cr, and avg margin % by client tier.
+Superset Chart: table | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 4 row(s) (Superset `table`); top record: client_tier='Tier 2 - Enterprise' (avg_margin_pct=30.47).
+Generated SQL: SELECT c.client_tier, COUNT(o.order_id) AS orders, ROUND(CAST(SUM(o.order_value_inr_realized) / 10000000.0 AS NUMERIC), 2) AS realized_revenue_inr_cr, ROUND(CAST(SUM(o.gross_profit_inr) / 10000000.0 AS NUMERIC), 2) AS gross_profit_inr_cr, ROUND(CAST(AVG(o.profit_margin_pct) AS NUMERIC), 2) AS avg_margin_pct FROM fct_export_orders AS o JOIN dim_customers AS c ON o.customer_id = c.customer_id GROUP BY c.client_tier ORDER BY gross_profit_inr_cr DESC;
+        client_tier  orders  realized_revenue_inr_cr  gross_profit_inr_cr  avg_margin_pct
+Tier 2 - Enterprise     366                    57.17                16.13           30.47
+ Tier 1 - Strategic     394                    47.95                13.94           30.32
+    Tier 4 - Growth     254                    41.23                12.02           30.43
+Tier 3 - Mid-Market     236                    26.07                 7.39           30.36
+------------------------------------------------------------------------------
+### NL-02: Break down realized revenue in Cr and avg margin % by customer region.
+Superset Chart: bar | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 5 row(s) (Superset `bar`); top record: customer_region='Europe' (avg_margin_pct=30.43).
+Generated SQL: SELECT c.region AS customer_region, COUNT(o.order_id) AS orders, ROUND(CAST(SUM(o.order_value_inr_realized) / 10000000.0 AS NUMERIC), 2) AS realized_revenue_inr_cr, ROUND(CAST(AVG(o.profit_margin_pct) AS NUMERIC), 2) AS avg_margin_pct FROM fct_export_orders AS o JOIN dim_customers AS c ON o.customer_id = c.customer_id GROUP BY c.region ORDER BY realized_revenue_inr_cr DESC;
+customer_region  orders  realized_revenue_inr_cr  avg_margin_pct
+         Europe     392                    56.50           30.43
+   Asia-Pacific     325                    52.14           29.72
+  North America     224                    25.14           30.68
+    Middle East     199                    22.78           30.81
+         Africa     110                    15.85           30.91
+------------------------------------------------------------------------------
+### NL-03: Show the top 5 destination countries by gross profit in Cr and profit share (%).
+Superset Chart: pie | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 5 row(s) (Superset `pie`); top record: destination_country='Japan' (profit_share_pct=10.67).
+Generated SQL: WITH country_totals AS (SELECT destination_country, COUNT(*) AS orders, ROUND(CAST(SUM(gross_profit_inr) / 10000000.0 AS NUMERIC), 2) AS gross_profit_inr_cr FROM fct_export_orders GROUP BY destination_country) SELECT destination_country, orders, gross_profit_inr_cr, ROUND(CAST(gross_profit_inr_cr * 100.0 / SUM(gross_profit_inr_cr) OVER () AS NUMERIC), 2) AS profit_share_pct FROM country_totals ORDER BY gross_profit_inr_cr DESC LIMIT 5;
+destination_country  orders  gross_profit_inr_cr  profit_share_pct
+              Japan     109                 5.28             10.67
+          Singapore     116                 4.94              9.99
+        Netherlands     106                 4.73              9.56
+      United States     119                 4.69              9.48
+       South Africa     110                 4.66              9.42
+------------------------------------------------------------------------------
+### NL-04: Summarize quarterly realized revenue and gross profit trends in Cr ordered chronologically.
+Superset Chart: line | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 5 row(s) (Superset `line`); top record: order_quarter='2025-Q1' (gross_profit_inr_cr=9.02).
+Generated SQL: SELECT SUBSTR(order_date, 1, 4) || '-Q' || ((CAST(SUBSTR(order_date, 6, 2) AS INTEGER) - 1) / 3 + 1) AS order_quarter, COUNT(order_id) AS orders, ROUND(CAST(SUM(order_value_inr_realized) / 10000000.0 AS NUMERIC), 2) AS realized_revenue_inr_cr, ROUND(CAST(SUM(gross_profit_inr) / 10000000.0 AS NUMERIC), 2) AS gross_profit_inr_cr FROM fct_export_orders GROUP BY order_quarter ORDER BY order_quarter ASC;
+order_quarter  orders  realized_revenue_inr_cr  gross_profit_inr_cr
+      2025-Q1     252                    31.11                 9.02
+      2025-Q2     266                    37.40                11.06
+      2025-Q3     283                    37.28                10.47
+      2025-Q4     274                    41.86                11.82
+      2026-Q1     175                    24.77                 7.11
+------------------------------------------------------------------------------
+### NL-05: Compare FX exposure tiers by order count and net FX gain/loss in Lakhs.
+Superset Chart: bar | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 3 row(s) (Superset `bar`); top record: fx_exposure_tier='Moderate Volatility (1-3%)' (avg_abs_drift_pct=2.012).
+Generated SQL: SELECT fx_exposure_tier, COUNT(*) AS orders, ROUND(CAST(SUM(fx_gain_loss_inr) / 100000.0 AS NUMERIC), 2) AS net_fx_inr_lakhs, ROUND(CAST(AVG(ABS(fx_drift_pct)) AS NUMERIC), 3) AS avg_abs_drift_pct FROM fct_export_orders GROUP BY fx_exposure_tier ORDER BY net_fx_inr_lakhs ASC;
+          fx_exposure_tier  orders  net_fx_inr_lakhs  avg_abs_drift_pct
+Moderate Volatility (1-3%)     684            -18.11              2.012
+              Stable (<1%)     417              0.94              0.411
+     High Volatility (>3%)     149              4.86              3.260
+------------------------------------------------------------------------------
+### NL-06: Calculate estimated RoDTEP export incentive benefits in Lakhs by product category.
+Superset Chart: bar | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 5 row(s) (Superset `bar`); top record: product_category='Engineering Goods' (est_incentive_inr_lakhs=434.56).
+Generated SQL: SELECT p.category AS product_category, COUNT(o.order_id) AS orders, ROUND(CAST(SUM(o.order_value_inr_realized) / 10000000.0 AS NUMERIC), 2) AS realized_revenue_inr_cr, ROUND(CAST(SUM(o.order_value_inr_realized * p.export_incentive_rate) / 100000.0 AS NUMERIC), 2) AS est_incentive_inr_lakhs FROM fct_export_orders AS o JOIN dim_products AS p ON o.product_id = p.product_id GROUP BY p.category ORDER BY est_incentive_inr_lakhs DESC;
+   product_category  orders  realized_revenue_inr_cr  est_incentive_inr_lakhs
+  Engineering Goods     278                    98.11                   434.56
+ Textiles & Apparel     243                    35.14                   135.91
+    Pharmaceuticals     241                    21.28                    53.21
+Specialty Chemicals     240                     6.71                    23.24
+      Agri & Spices     248                    11.17                    21.96
+------------------------------------------------------------------------------
+### NL-07: Compare origin port and shipping mode on revenue in Cr, transit days, and compliance exception %.
+Superset Chart: table | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 6 row(s) (Superset `table`); top record: origin_port='Chennai Port (INMAA)' (compliance_exception_pct=15.87).
+Generated SQL: SELECT origin_port, shipping_mode, COUNT(*) AS orders, ROUND(CAST(SUM(order_value_inr_realized) / 10000000.0 AS NUMERIC), 2) AS revenue_inr_cr, ROUND(CAST(AVG(transit_days) AS NUMERIC), 2) AS avg_transit_days, ROUND(CAST(AVG(CASE WHEN compliance_status = 'Exception Flagged' THEN 100.0 ELSE 0.0 END) AS NUMERIC), 2) AS compliance_exception_pct FROM fct_export_orders GROUP BY origin_port, shipping_mode ORDER BY origin_port ASC, orders DESC;
+            origin_port shipping_mode  orders  revenue_inr_cr  avg_transit_days  compliance_exception_pct
+   Chennai Port (INMAA)   Sea Freight     334           43.42             25.22                     15.87
+   Chennai Port (INMAA)     Air Cargo      61            6.17              6.74                      9.84
+    Ennore Port (INENR)   Sea Freight     360           52.93             25.93                     16.94
+    Ennore Port (INENR)     Air Cargo      82            6.86              6.90                      7.32
+Kattupalli Port (INKAT)   Sea Freight     337           56.31             26.22                     17.51
+Kattupalli Port (INKAT)     Air Cargo      76            6.72              7.39                     17.11
+------------------------------------------------------------------------------
+### NL-08: Identify the top 5 key account customers by realized revenue in Cr and gross profit in Lakhs.
+Superset Chart: table | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 5 row(s) (Superset `table`); top record: company_name='Aussie Bulk Distributors' (gross_profit_inr_lakhs=257.38).
+Generated SQL: SELECT c.company_name, c.client_tier, COUNT(o.order_id) AS orders, ROUND(CAST(SUM(o.order_value_inr_realized) / 10000000.0 AS NUMERIC), 2) AS realized_revenue_inr_cr, ROUND(CAST(SUM(o.gross_profit_inr) / 100000.0 AS NUMERIC), 2) AS gross_profit_inr_lakhs FROM fct_export_orders AS o JOIN dim_customers AS c ON o.customer_id = c.customer_id GROUP BY c.company_name, c.client_tier ORDER BY realized_revenue_inr_cr DESC LIMIT 5;
+               company_name         client_tier  orders  realized_revenue_inr_cr  gross_profit_inr_lakhs
+   Aussie Bulk Distributors     Tier 4 - Growth      41                     9.06                  257.38
+      Sharjah Trading House Tier 2 - Enterprise      36                     8.03                  233.13
+       Lyon Precision Tools     Tier 4 - Growth      37                     7.83                  227.71
+       Gold Coast Merchants  Tier 1 - Strategic      37                     7.15                  210.01
+East Asia Freight Logistics Tier 2 - Enterprise      25                     5.78                  159.15
+------------------------------------------------------------------------------
+### NL-09: Evaluate customs handling cost in Lakhs and average delay days by compliance risk level.
+Superset Chart: table | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 3 row(s) (Superset `table`); top record: compliance_risk_level='High Risk (>=5d delay)' (avg_compliance_delay_days=8.56).
+Generated SQL: SELECT compliance_risk_level, COUNT(*) AS orders, ROUND(CAST(SUM(customs_handling_inr) / 100000.0 AS NUMERIC), 2) AS customs_cost_inr_lakhs, ROUND(CAST(AVG(compliance_delay_days) AS NUMERIC), 2) AS avg_compliance_delay_days FROM fct_export_orders GROUP BY compliance_risk_level ORDER BY avg_compliance_delay_days DESC;
+      compliance_risk_level  orders  customs_cost_inr_lakhs  avg_compliance_delay_days
+     High Risk (>=5d delay)     161                   37.32                       8.56
+Low/Medium Risk (<5d delay)      37                    7.68                       3.54
+                  Compliant    1052                  173.92                       0.00
+------------------------------------------------------------------------------
+### NL-10: Summarize order distribution, realized revenue in Cr, and average margin % across margin tiers.
+Superset Chart: bar | Mode: Vanna Exec RAG + Superset SQL Synthesizer | Verification: PASS
+Executive Takeaway: Returned 3 row(s) (Superset `bar`); top record: margin_tier='High Margin (>=30%)' (avg_margin_pct=33.96).
+Generated SQL: SELECT margin_tier, COUNT(*) AS orders, ROUND(CAST(SUM(order_value_inr_realized) / 10000000.0 AS NUMERIC), 2) AS realized_revenue_inr_cr, ROUND(CAST(AVG(profit_margin_pct) AS NUMERIC), 2) AS avg_margin_pct FROM fct_export_orders GROUP BY margin_tier ORDER BY avg_margin_pct DESC;
+             margin_tier  orders  realized_revenue_inr_cr  avg_margin_pct
+     High Margin (>=30%)     704                    68.55           33.96
+Standard Margin (25-30%)     371                    63.69           27.84
+Compressed Margin (<25%)     175                    40.17           21.46
+------------------------------------------------------------------------------

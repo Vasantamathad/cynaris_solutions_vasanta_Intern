@@ -1,0 +1,4 @@
+compliance_risk_level,orders,customs_cost_inr_lakhs,avg_compliance_delay_days
+High Risk (>=5d delay),161,37.32,8.56
+Low/Medium Risk (<5d delay),37,7.68,3.54
+Compliant,1052,173.92,0.0
