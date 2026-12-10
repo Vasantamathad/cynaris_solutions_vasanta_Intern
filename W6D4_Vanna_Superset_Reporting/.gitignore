@@ -1,0 +1,27 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Environment Variables / Secrets
+.env
+*.env
+
+# Python Caches & Test Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+
+# SQLite DB, Docker Runtime & OS Files
+*.db
+*.sqlite
+*.sqlite3
+superset_home/
+postgres_data/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
