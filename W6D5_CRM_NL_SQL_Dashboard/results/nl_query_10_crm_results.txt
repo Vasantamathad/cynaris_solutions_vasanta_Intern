@@ -1,0 +1,113 @@
+W6D5: Indian CRM NL-to-SQL Dashboard — 10 Query Outputs & Verification
+Generated At: 2026-12-10 21:04:29
+==============================================================================
+
+### NL-01: Compare industry won revenue in Cr and win rate % ordered descending.
+Chart: funnel_bar | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 7 row(s) (`funnel_bar`); top item: industry='SaaS' (win_rate_pct=59.06).
+Generated SQL: SELECT a.industry, COUNT(d.deal_id) AS total_deals, ROUND(CAST(SUM(CASE WHEN d.stage = 'Closed Won' THEN d.deal_value_inr ELSE 0 END) / 10000000.0 AS NUMERIC), 2) AS won_revenue_inr_cr, ROUND(CAST(SUM(CASE WHEN d.stage = 'Closed Won' THEN 100.0 ELSE 0.0 END) / NULLIF(SUM(CASE WHEN d.stage IN ('Closed Won', 'Closed Lost') THEN 1.0 ELSE 0.0 END), 0) AS NUMERIC), 2) AS win_rate_pct FROM crm_deals AS d JOIN crm_accounts AS a ON d.account_id = a.account_id GROUP BY a.industry ORDER BY won_revenue_inr_cr DESC;
+     industry  total_deals  won_revenue_inr_cr  win_rate_pct
+         SaaS          254               17.48         59.06
+      FinTech          311               14.44         62.01
+    Logistics          243               10.68         65.15
+Manufacturing          165                9.43         64.52
+       Retail          224                7.85         57.36
+   Healthcare          166                6.13         52.34
+   E-Commerce          137                5.85         52.50
+------------------------------------------------------------------------------
+### NL-02: Show deal count, average deal size in Lakhs, and average sales cycle days by customer segment.
+Chart: funnel_bar | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 3 row(s) (`funnel_bar`); top item: segment='Enterprise' (avg_sales_cycle_days=59.7).
+Generated SQL: SELECT a.segment, COUNT(d.deal_id) AS deals, ROUND(CAST(AVG(d.deal_value_inr) / 100000.0 AS NUMERIC), 2) AS avg_deal_inr_lakhs, ROUND(CAST(AVG(d.sales_cycle_days) AS NUMERIC), 1) AS avg_sales_cycle_days FROM crm_deals AS d JOIN crm_accounts AS a ON d.account_id = a.account_id GROUP BY a.segment ORDER BY avg_deal_inr_lakhs DESC;
+   segment  deals  avg_deal_inr_lakhs  avg_sales_cycle_days
+Enterprise    353               30.30                  59.7
+Mid-Market    634               10.80                  58.9
+       SMB    513                3.65                  59.6
+------------------------------------------------------------------------------
+### NL-03: Show closed lost deal count and lost revenue in Cr by loss reason.
+Chart: pie | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 4 row(s) (`pie`); top item: loss_reason='Competitor Selected' (lost_revenue_inr_cr=12.04).
+Generated SQL: SELECT loss_reason, COUNT(*) AS lost_deals, ROUND(CAST(SUM(deal_value_inr) / 10000000.0 AS NUMERIC), 2) AS lost_revenue_inr_cr FROM crm_deals WHERE stage = 'Closed Lost' GROUP BY loss_reason ORDER BY lost_revenue_inr_cr DESC;
+        loss_reason  lost_deals  lost_revenue_inr_cr
+Competitor Selected          95                12.04
+     Price / Budget          88                11.82
+        No Decision          83                11.29
+        Feature Gap          86                10.01
+------------------------------------------------------------------------------
+### NL-04: Show open pipeline and weighted pipeline in Cr by region.
+Chart: funnel_bar | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 4 row(s) (`funnel_bar`); top item: region='South' (weighted_pipeline_inr_cr=12.29).
+Generated SQL: SELECT a.region, COUNT(d.deal_id) AS open_deals, ROUND(CAST(SUM(d.deal_value_inr) / 10000000.0 AS NUMERIC), 2) AS open_pipeline_inr_cr, ROUND(CAST(SUM(d.deal_value_inr * d.win_probability_pct / 100.0) / 10000000.0 AS NUMERIC), 2) AS weighted_pipeline_inr_cr FROM crm_deals AS d JOIN crm_accounts AS a ON d.account_id = a.account_id WHERE d.stage NOT IN ('Closed Won', 'Closed Lost') GROUP BY a.region ORDER BY weighted_pipeline_inr_cr DESC;
+region  open_deals  open_pipeline_inr_cr  weighted_pipeline_inr_cr
+ South         182                 24.96                     12.29
+  West         189                 24.60                     11.52
+ North         184                 19.39                      8.43
+  East          76                  8.16                      3.97
+------------------------------------------------------------------------------
+### NL-05: Identify the top 5 cities by closed-won revenue in INR crores.
+Chart: funnel_bar | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 5 row(s) (`funnel_bar`); top item: city='Pune' (won_revenue_inr_cr=10.09).
+Generated SQL: SELECT a.city, COUNT(d.deal_id) AS deals, ROUND(CAST(SUM(CASE WHEN d.stage = 'Closed Won' THEN d.deal_value_inr ELSE 0 END) / 10000000.0 AS NUMERIC), 2) AS won_revenue_inr_cr FROM crm_deals AS d JOIN crm_accounts AS a ON d.account_id = a.account_id GROUP BY a.city ORDER BY won_revenue_inr_cr DESC LIMIT 5;
+     city  deals  won_revenue_inr_cr
+     Pune    146               10.09
+Hyderabad    135                8.80
+Ahmedabad    177                8.03
+   Mumbai    156                7.86
+Delhi NCR    150                7.67
+------------------------------------------------------------------------------
+### NL-06: List the top 5 largest open deals currently in Negotiation stage.
+Chart: table | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 5 row(s) (`table`); top item: deal_id='DEAL-00930' (created_date=2025-07-06).
+Generated SQL: SELECT d.deal_id, a.account_name, r.rep_name, ROUND(CAST(d.deal_value_inr / 100000.0 AS NUMERIC), 2) AS deal_value_inr_lakhs, d.created_date FROM crm_deals AS d JOIN crm_accounts AS a ON d.account_id = a.account_id JOIN crm_reps AS r ON d.rep_id = r.rep_id WHERE d.stage = 'Negotiation' ORDER BY d.deal_value_inr DESC LIMIT 5;
+   deal_id                 account_name         rep_name  deal_value_inr_lakhs created_date
+DEAL-00930           Chennai E Corp 059   Divya Krishnan                382.89   2025-07-06
+DEAL-00523   Ahmedabad FinTech Corp 094   Divya Krishnan                 99.26   2025-12-30
+DEAL-00975 Bengaluru Logistics Corp 182 Rahul Chatterjee                 84.02   2025-11-06
+DEAL-01247      Bengaluru SaaS Corp 140   Divya Krishnan                 78.49   2025-10-10
+DEAL-00391 Ahmedabad Logistics Corp 137   Divya Krishnan                 71.97   2025-03-31
+------------------------------------------------------------------------------
+### NL-07: Summarize CRM activity count, completion rate %, and average duration by activity type.
+Chart: funnel_bar | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 5 row(s) (`funnel_bar`); top item: activity_type='Follow-Up Email' (avg_duration_mins=34.2).
+Generated SQL: SELECT activity_type, COUNT(*) AS total_activities, ROUND(CAST(AVG(CASE WHEN outcome = 'Completed' THEN 100.0 ELSE 0.0 END) AS NUMERIC), 2) AS completion_rate_pct, ROUND(CAST(AVG(duration_mins) AS NUMERIC), 1) AS avg_duration_mins FROM crm_activities GROUP BY activity_type ORDER BY total_activities DESC;
+  activity_type  total_activities  completion_rate_pct  avg_duration_mins
+Follow-Up Email               617                81.20               34.2
+   Product Demo               616                80.52               34.1
+ Discovery Call               609                80.46               33.8
+Proposal Review               587                77.85               33.3
+  Executive QBR               571                79.68               33.5
+------------------------------------------------------------------------------
+### NL-08: List the top 5 accounts by closed-won revenue in INR lakhs.
+Chart: table | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 5 row(s) (`table`); top item: account_name='Chennai Manufacturing Corp 038' (total_value_inr_lakhs=228.06).
+Generated SQL: SELECT a.account_name, a.industry, a.city, COUNT(d.deal_id) AS deals, ROUND(CAST(SUM(d.deal_value_inr) / 100000.0 AS NUMERIC), 2) AS total_value_inr_lakhs FROM crm_deals AS d JOIN crm_accounts AS a ON d.account_id = a.account_id WHERE d.stage = 'Closed Won' GROUP BY a.account_id, a.account_name, a.industry, a.city ORDER BY total_value_inr_lakhs DESC LIMIT 5;
+                  account_name      industry        city  deals  total_value_inr_lakhs
+Chennai Manufacturing Corp 038 Manufacturing     Chennai      4                 228.06
+     Bhubaneswar SaaS Corp 186          SaaS Bhubaneswar      6                 223.01
+       Hyderabad SaaS Corp 173          SaaS   Hyderabad      6                 191.96
+       Hyderabad SaaS Corp 106          SaaS   Hyderabad      4                 181.32
+          Pune Retail Corp 184        Retail        Pune      5                 175.41
+------------------------------------------------------------------------------
+### NL-09: Show quarterly closed-won deal count and revenue in Cr ordered chronologically.
+Chart: line | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 6 row(s) (`line`); top item: closed_quarter='2025-Q1' (won_revenue_inr_cr=4.48).
+Generated SQL: SELECT SUBSTR(closed_date, 1, 4) || '-Q' || ((CAST(SUBSTR(closed_date, 6, 2) AS INTEGER) - 1) / 3 + 1) AS closed_quarter, COUNT(*) AS won_deals, ROUND(CAST(SUM(deal_value_inr) / 10000000.0 AS NUMERIC), 2) AS won_revenue_inr_cr FROM crm_deals WHERE stage = 'Closed Won' AND closed_date IS NOT NULL GROUP BY closed_quarter ORDER BY closed_quarter ASC;
+closed_quarter  won_deals  won_revenue_inr_cr
+       2025-Q1         36                4.48
+       2025-Q2        122               18.10
+       2025-Q3         95               13.04
+       2025-Q4        134               18.29
+       2026-Q1         91               12.52
+       2026-Q2         39                5.43
+------------------------------------------------------------------------------
+### NL-10: Which top 5 sales reps logged the most completed activities?
+Chart: funnel_bar | Mode: Vanna CRM RAG + SQL Synthesizer | Verification: PASS
+Takeaway: Returned 5 row(s) (`funnel_bar`); top item: rep_name='Vikram Malhotra' (avg_call_mins=43.3).
+Generated SQL: SELECT r.rep_name, r.region, COUNT(act.activity_id) AS completed_activities, ROUND(CAST(AVG(act.duration_mins) AS NUMERIC), 1) AS avg_call_mins FROM crm_reps AS r JOIN crm_activities AS act ON r.rep_id = act.rep_id WHERE act.outcome = 'Completed' GROUP BY r.rep_id, r.rep_name, r.region ORDER BY completed_activities DESC LIMIT 5;
+       rep_name region  completed_activities  avg_call_mins
+Vikram Malhotra  South                   228           43.3
+    Pooja Reddy   West                   223           41.9
+    Arjun Verma  North                   190           40.5
+     Priya Nair   West                   188           42.3
+ Meera Deshmukh   East                   179           42.7
+------------------------------------------------------------------------------
