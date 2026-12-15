@@ -1,0 +1,21 @@
+{
+  "rows": 1250,
+  "columns": 31,
+  "total_realized_revenue_inr": 1724140493.69,
+  "avg_profit_margin_pct": 30.39,
+  "delivered_late_count": 654,
+  "delivered_late_pct": 52.32,
+  "compliance_exception_count": 198,
+  "compliance_exception_pct": 15.84,
+  "flagged_avg_transit_days": 30.05,
+  "fx_gain_loss_by_port_inr": {
+    "Chennai Port (INMAA)": -1331604.43,
+    "Ennore Port (INENR)": 265851.55,
+    "Kattupalli Port (INKAT)": -164297.79
+  },
+  "top_3_countries_gross_profit_inr": {
+    "Japan": 52801619.8,
+    "Singapore": 49387218.3,
+    "Netherlands": 47347065.04
+  }
+}
