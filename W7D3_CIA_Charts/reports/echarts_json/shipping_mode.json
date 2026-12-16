@@ -1,0 +1,49 @@
+{
+  "title": {
+    "text": "Order Count vs Average Shipping Cost (INR) by Mode",
+    "left": "center"
+  },
+  "tooltip": {
+    "trigger": "axis"
+  },
+  "legend": {
+    "bottom": "0%"
+  },
+  "xAxis": {
+    "type": "category",
+    "data": [
+      "Air Cargo",
+      "Sea Freight"
+    ]
+  },
+  "yAxis": [
+    {
+      "type": "value",
+      "name": "Orders"
+    },
+    {
+      "type": "value",
+      "name": "Avg Cost (INR)"
+    }
+  ],
+  "series": [
+    {
+      "name": "Order Count",
+      "type": "bar",
+      "yAxisIndex": 0,
+      "data": [
+        219,
+        1031
+      ]
+    },
+    {
+      "name": "Avg Shipping Cost (INR)",
+      "type": "bar",
+      "yAxisIndex": 1,
+      "data": [
+        99146.47,
+        74703.51
+      ]
+    }
+  ]
+}

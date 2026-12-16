@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W7D3 CIA Chart Generation - Plotly + ECharts</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      color: #1e293b;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 24px;
+      border-bottom: 3px solid #0f766e;
+    }
+    header h1 {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+    }
+    header p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .controls {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    input[type="text"] {
+      flex: 1;
+      min-width: 260px;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    select, button {
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    select {
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+    }
+    button.primary {
+      background: #0f766e;
+      color: #ffffff;
+      border: none;
+      font-weight: bold;
+    }
+    button.preset {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    button.preset:hover {
+      background: #cbd5e1;
+    }
+    .status {
+      font-size: 13px;
+      color: #334155;
+      margin-top: 8px;
+    }
+    .status.error {
+      color: #b91c1c;
+      font-weight: bold;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .charts-grid.single {
+      grid-template-columns: 1fr;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 15px;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .chart-box {
+      width: 100%;
+      height: 410px;
+    }
+    details {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      max-height: 280px;
+      font-size: 12px;
+    }
+    @media (max-width: 900px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CIA Frontend - Plotly + Apache ECharts Chart Generator</h1>
+    <p>W7D3 Interactive Visualization Layer for Indian B2B Export Analytics</p>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <div class="row">
+        <label for="csvFile"><strong>Upload CSV (optional):</strong></label>
+        <input type="file" id="csvFile" accept=".csv" />
+        <button class="preset" onclick="uploadCSV()">Upload CSV</button>
+        <span id="datasetLabel">Active Dataset: da_b2b_orders.csv (session: default)</span>
+      </div>
+
+      <div class="row">
+        <input
+          type="text"
+          id="promptInput"
+          value="Top destination countries by gross profit"
+          placeholder="Ask CIA to plot a chart (e.g. FX gain/loss by Indian port)..."
+        />
+        <select id="viewMode" onchange="applyViewMode()">
+          <option value="both">View: Plotly + ECharts (Side-by-Side)</option>
+          <option value="plotly">View: Plotly Only</option>
+          <option value="echarts">View: ECharts Only</option>
+        </select>
+        <button class="primary" onclick="generateFromPrompt()">Generate Chart</button>
+      </div>
+
+      <div class="row">
+        <span>Quick Prompts:</span>
+        <button class="preset" onclick="runPreset('country_profit')">Top Countries Profit</button>
+        <button class="preset" onclick="runPreset('port_fx')">Port FX Gain/Loss</button>
+        <button class="preset" onclick="runPreset('shipment_status')">Shipment Status</button>
+        <button class="preset" onclick="runPreset('shipping_mode')">Shipping Mode Cost</button>
+        <button class="preset" onclick="runPreset('monthly_revenue')">Monthly Revenue</button>
+      </div>
+
+      <div id="statusMsg" class="status">Ready.</div>
+    </div>
+
+    <div id="chartsGrid" class="charts-grid">
+      <div id="plotlyCard" class="card">
+        <h2>Plotly Interactive Chart</h2>
+        <div id="plotlyChart" class="chart-box"></div>
+      </div>
+      <div id="echartsCard" class="card">
+        <h2>Apache ECharts Interactive Chart</h2>
+        <div id="echartsChart" class="chart-box"></div>
+      </div>
+    </div>
+
+    <details>
+      <summary>Inspect Generated Plotly &amp; ECharts JSON Specs</summary>
+      <pre id="specViewer">Run a chart query to inspect JSON output.</pre>
+    </details>
+  </div>
+
+  <script>
+    let currentSessionId = "default";
+    let echartsInstance = null;
+
+    function setStatus(text, isError) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = text;
+      el.className = isError ? "status error" : "status";
+    }
+
+    function applyViewMode() {
+      const mode = document.getElementById("viewMode").value;
+      const grid = document.getElementById("chartsGrid");
+      const plotlyCard = document.getElementById("plotlyCard");
+      const echartsCard = document.getElementById("echartsCard");
+
+      if (mode === "both") {
+        grid.className = "charts-grid";
+        plotlyCard.style.display = "block";
+        echartsCard.style.display = "block";
+      } else if (mode === "plotly") {
+        grid.className = "charts-grid single";
+        plotlyCard.style.display = "block";
+        echartsCard.style.display = "none";
+      } else {
+        grid.className = "charts-grid single";
+        plotlyCard.style.display = "none";
+        echartsCard.style.display = "block";
+      }
+      if (echartsInstance) echartsInstance.resize();
+      Plotly.Plots.resize("plotlyChart");
+    }
+
+    async function uploadCSV() {
+      const fileInput = document.getElementById("csvFile");
+      if (!fileInput.files.length) {
+        setStatus("Please choose a .csv file first.", true);
+        return;
+      }
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+      setStatus("Uploading CSV...", false);
+
+      const resp = await fetch("/cia/upload-csv", { method: "POST", body: formData });
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus(data.detail || "CSV upload failed.", true);
+        return;
+      }
+      currentSessionId = data.session_id;
+      document.getElementById("datasetLabel").textContent =
+        "Active Dataset: " + data.filename + " (" + data.rows + " rows, session: " + currentSessionId + ")";
+      setStatus("Uploaded " + data.filename + " successfully.", false);
+    }
+
+    async function renderCharts(payload) {
+      setStatus("Generating Plotly and ECharts specs...", false);
+      const resp = await fetch("/cia/generate-chart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus(data.detail || "Chart generation failed.", true);
+        return;
+      }
+
+      Plotly.newPlot("plotlyChart", data.plotly_spec.data, data.plotly_spec.layout, { responsive: true });
+
+      if (!echartsInstance) {
+        echartsInstance = echarts.init(document.getElementById("echartsChart"));
+      }
+      echartsInstance.setOption(data.echarts_option, true);
+      echartsInstance.resize();
+
+      document.getElementById("specViewer").textContent = JSON.stringify(
+        {
+          intent: data.intent,
+          plotly_layout: data.plotly_spec.layout,
+          echarts_option: data.echarts_option,
+        },
+        null,
+        2
+      );
+      setStatus("Rendered '" + data.title + "' (" + data.rows_used + " data points).", false);
+    }
+
+    function generateFromPrompt() {
+      const prompt = document.getElementById("promptInput").value;
+      renderCharts({ session_id: currentSessionId, prompt: prompt });
+    }
+
+    function runPreset(chartType) {
+      renderCharts({ session_id: currentSessionId, chart_type: chartType });
+    }
+
+    window.addEventListener("resize", () => {
+      if (echartsInstance) echartsInstance.resize();
+      Plotly.Plots.resize("plotlyChart");
+    });
+
+    window.addEventListener("load", () => {
+      runPreset("country_profit");
+    });
+  </script>
+</body>
+</html>

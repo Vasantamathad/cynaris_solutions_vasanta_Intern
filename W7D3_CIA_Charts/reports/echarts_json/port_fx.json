@@ -1,0 +1,53 @@
+{
+  "title": {
+    "text": "Net FX Gain / Loss (INR) by Indian Origin Port",
+    "left": "center"
+  },
+  "tooltip": {
+    "trigger": "axis"
+  },
+  "grid": {
+    "left": "10%",
+    "right": "6%",
+    "bottom": "14%",
+    "containLabel": true
+  },
+  "xAxis": {
+    "type": "category",
+    "data": [
+      "Chennai Port (INMAA)",
+      "Kattupalli Port (INKAT)",
+      "Ennore Port (INENR)"
+    ]
+  },
+  "yAxis": {
+    "type": "value",
+    "name": "FX Gain/Loss (INR)"
+  },
+  "series": [
+    {
+      "name": "Net FX (INR)",
+      "type": "bar",
+      "data": [
+        {
+          "value": -1331604.43,
+          "itemStyle": {
+            "color": "#dc2626"
+          }
+        },
+        {
+          "value": -164297.79,
+          "itemStyle": {
+            "color": "#dc2626"
+          }
+        },
+        {
+          "value": 265851.55,
+          "itemStyle": {
+            "color": "#16a34a"
+          }
+        }
+      ]
+    }
+  ]
+}

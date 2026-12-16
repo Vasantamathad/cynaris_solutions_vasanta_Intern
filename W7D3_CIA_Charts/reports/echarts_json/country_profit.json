@@ -1,0 +1,54 @@
+{
+  "title": {
+    "text": "Top Destination Countries by Gross Profit (INR)",
+    "left": "center"
+  },
+  "tooltip": {
+    "trigger": "axis"
+  },
+  "grid": {
+    "left": "10%",
+    "right": "6%",
+    "bottom": "15%",
+    "containLabel": true
+  },
+  "xAxis": {
+    "type": "category",
+    "data": [
+      "Japan",
+      "Singapore",
+      "Netherlands",
+      "United States",
+      "South Africa",
+      "Australia",
+      "United Kingdom",
+      "Germany"
+    ],
+    "axisLabel": {
+      "rotate": 20
+    }
+  },
+  "yAxis": {
+    "type": "value",
+    "name": "INR"
+  },
+  "series": [
+    {
+      "name": "Gross Profit (INR)",
+      "type": "bar",
+      "data": [
+        52801619.8,
+        49387218.3,
+        47347065.04,
+        46895802.45,
+        46550177.66,
+        46530578.81,
+        46004994.93,
+        35708076.14
+      ],
+      "itemStyle": {
+        "color": "#0f766e"
+      }
+    }
+  ]
+}
