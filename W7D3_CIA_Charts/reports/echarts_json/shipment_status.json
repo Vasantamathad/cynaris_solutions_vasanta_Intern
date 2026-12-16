@@ -1,0 +1,41 @@
+{
+  "title": {
+    "text": "Export Orders by Shipment Status",
+    "left": "center"
+  },
+  "tooltip": {
+    "trigger": "item",
+    "formatter": "{b}: {c} ({d}%)"
+  },
+  "legend": {
+    "bottom": "0%"
+  },
+  "series": [
+    {
+      "name": "Shipment Status",
+      "type": "pie",
+      "radius": [
+        "40%",
+        "70%"
+      ],
+      "data": [
+        {
+          "name": "Delivered Late",
+          "value": 654
+        },
+        {
+          "name": "Delivered On-Time",
+          "value": 416
+        },
+        {
+          "name": "Customs Hold / Delayed",
+          "value": 114
+        },
+        {
+          "name": "In Transit",
+          "value": 66
+        }
+      ]
+    }
+  ]
+}

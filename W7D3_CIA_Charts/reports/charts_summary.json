@@ -1,0 +1,37 @@
+[
+  {
+    "chart_key": "country_profit",
+    "title": "Top Destination Countries by Gross Profit (INR)",
+    "rows_used": 8,
+    "plotly_html": "reports\\plotly_html\\country_profit.html",
+    "echarts_json": "reports\\echarts_json\\country_profit.json"
+  },
+  {
+    "chart_key": "port_fx",
+    "title": "Net FX Gain / Loss (INR) by Indian Origin Port",
+    "rows_used": 3,
+    "plotly_html": "reports\\plotly_html\\port_fx.html",
+    "echarts_json": "reports\\echarts_json\\port_fx.json"
+  },
+  {
+    "chart_key": "shipment_status",
+    "title": "Export Orders by Shipment Status",
+    "rows_used": 4,
+    "plotly_html": "reports\\plotly_html\\shipment_status.html",
+    "echarts_json": "reports\\echarts_json\\shipment_status.json"
+  },
+  {
+    "chart_key": "shipping_mode",
+    "title": "Order Count vs Average Shipping Cost (INR) by Mode",
+    "rows_used": 2,
+    "plotly_html": "reports\\plotly_html\\shipping_mode.html",
+    "echarts_json": "reports\\echarts_json\\shipping_mode.json"
+  },
+  {
+    "chart_key": "monthly_revenue",
+    "title": "Monthly Realized Export Revenue Trend (INR)",
+    "rows_used": 14,
+    "plotly_html": "reports\\plotly_html\\monthly_revenue.html",
+    "echarts_json": "reports\\echarts_json\\monthly_revenue.json"
+  }
+]
