@@ -1,0 +1,382 @@
+{
+  "provider": "gemini",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "database": "tradesight.db",
+  "training_pairs_count": 5,
+  "queries_succeeded": 10,
+  "exact_manual_matches": 10,
+  "results": [
+    {
+      "index": 1,
+      "question": "What are the top destination countries by realized revenue?",
+      "status": "success",
+      "vanna_sql": "SELECT destination_country, ROUND(SUM(order_value_inr_realized), 2) AS realized_revenue_inr FROM fct_export_orders GROUP BY destination_country ORDER BY realized_revenue_inr DESC LIMIT 10",
+      "vanna_row_count": 10,
+      "vanna_preview": [
+        {
+          "destination_country": "Japan",
+          "realized_revenue_inr": 189225440.12
+        },
+        {
+          "destination_country": "Singapore",
+          "realized_revenue_inr": 169836440.14
+        },
+        {
+          "destination_country": "United States",
+          "realized_revenue_inr": 166832909.22
+        }
+      ],
+      "manual_sql": "SELECT destination_country, ROUND(SUM(order_value_inr_realized), 2) AS realized_revenue_inr FROM fct_export_orders GROUP BY destination_country ORDER BY realized_revenue_inr DESC LIMIT 10",
+      "manual_row_count": 10,
+      "manual_preview": [
+        {
+          "destination_country": "Japan",
+          "realized_revenue_inr": 189225440.12
+        },
+        {
+          "destination_country": "Singapore",
+          "realized_revenue_inr": 169836440.14
+        },
+        {
+          "destination_country": "United States",
+          "realized_revenue_inr": 166832909.22
+        }
+      ],
+      "exact_row_match": true
+    },
+    {
+      "index": 2,
+      "question": "Which five customers generated the most gross profit?",
+      "status": "success",
+      "vanna_sql": "SELECT c.company_name, ROUND(SUM(o.gross_profit_inr), 2) AS gross_profit_inr FROM fct_export_orders AS o JOIN dim_customers AS c ON c.customer_id = o.customer_id GROUP BY c.company_name ORDER BY gross_profit_inr DESC LIMIT 5",
+      "vanna_row_count": 5,
+      "vanna_preview": [
+        {
+          "company_name": "Aussie Bulk Distributors",
+          "gross_profit_inr": 25738223.58
+        },
+        {
+          "company_name": "Sharjah Trading House",
+          "gross_profit_inr": 23313473.69
+        },
+        {
+          "company_name": "Lyon Precision Tools",
+          "gross_profit_inr": 22770736.59
+        }
+      ],
+      "manual_sql": "SELECT c.company_name, ROUND(SUM(o.gross_profit_inr), 2) AS gross_profit_inr FROM fct_export_orders AS o JOIN dim_customers AS c ON c.customer_id = o.customer_id GROUP BY c.company_name ORDER BY gross_profit_inr DESC LIMIT 5",
+      "manual_row_count": 5,
+      "manual_preview": [
+        {
+          "company_name": "Aussie Bulk Distributors",
+          "gross_profit_inr": 25738223.58
+        },
+        {
+          "company_name": "Sharjah Trading House",
+          "gross_profit_inr": 23313473.69
+        },
+        {
+          "company_name": "Lyon Precision Tools",
+          "gross_profit_inr": 22770736.59
+        }
+      ],
+      "exact_row_match": true
+    },
+    {
+      "index": 3,
+      "question": "Show monthly realized revenue for 2025.",
+      "status": "success",
+      "vanna_sql": "SELECT STRFTIME('%Y-%m', order_date) AS order_month, ROUND(SUM(order_value_inr_realized), 2) AS realized_revenue_inr FROM fct_export_orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY order_month ORDER BY order_month LIMIT 501",
+      "vanna_row_count": 12,
+      "vanna_preview": [
+        {
+          "order_month": "2025-01",
+          "realized_revenue_inr": 96365337.62
+        },
+        {
+          "order_month": "2025-02",
+          "realized_revenue_inr": 113333519.56
+        },
+        {
+          "order_month": "2025-03",
+          "realized_revenue_inr": 101397624.48
+        }
+      ],
+      "manual_sql": "SELECT STRFTIME('%Y-%m', order_date) AS order_month, ROUND(SUM(order_value_inr_realized), 2) AS realized_revenue_inr FROM fct_export_orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01' GROUP BY order_month ORDER BY order_month LIMIT 501",
+      "manual_row_count": 12,
+      "manual_preview": [
+        {
+          "order_month": "2025-01",
+          "realized_revenue_inr": 96365337.62
+        },
+        {
+          "order_month": "2025-02",
+          "realized_revenue_inr": 113333519.56
+        },
+        {
+          "order_month": "2025-03",
+          "realized_revenue_inr": 101397624.48
+        }
+      ],
+      "exact_row_match": true
+    },
+    {
+      "index": 4,
+      "question": "What is the net foreign-exchange gain or loss by Indian origin port?",
+      "status": "success",
+      "vanna_sql": "SELECT origin_port, ROUND(SUM(fx_gain_loss_inr), 2) AS net_fx_gain_loss_inr FROM fct_export_orders GROUP BY origin_port ORDER BY net_fx_gain_loss_inr LIMIT 501",
+      "vanna_row_count": 3,
+      "vanna_preview": [
+        {
+          "origin_port": "Chennai Port (INMAA)",
+          "net_fx_gain_loss_inr": -1331604.43
+        },
+        {
+          "origin_port": "Kattupalli Port (INKAT)",
+          "net_fx_gain_loss_inr": -164297.79
+        },
+        {
+          "origin_port": "Ennore Port (INENR)",
+          "net_fx_gain_loss_inr": 265851.55
+        }
+      ],
+      "manual_sql": "SELECT origin_port, ROUND(SUM(fx_gain_loss_inr), 2) AS net_fx_gain_loss_inr FROM fct_export_orders GROUP BY origin_port ORDER BY net_fx_gain_loss_inr LIMIT 501",
+      "manual_row_count": 3,
+      "manual_preview": [
+        {
+          "origin_port": "Chennai Port (INMAA)",
+          "net_fx_gain_loss_inr": -1331604.43
+        },
+        {
+          "origin_port": "Kattupalli Port (INKAT)",
+          "net_fx_gain_loss_inr": -164297.79
+        },
+        {
+          "origin_port": "Ennore Port (INENR)",
+          "net_fx_gain_loss_inr": 265851.55
+        }
+      ],
+      "exact_row_match": true
+    },
+    {
+      "index": 5,
+      "question": "Compare on-time delivery rates across shipping modes.",
+      "status": "success",
+      "vanna_sql": "SELECT shipping_mode, ROUND(100.0 * AVG(CASE WHEN is_delayed = 0 THEN 1.0 ELSE 0.0 END), 2) AS on_time_delivery_pct FROM fct_export_orders GROUP BY shipping_mode ORDER BY on_time_delivery_pct DESC LIMIT 501",
+      "vanna_row_count": 2,
+      "vanna_preview": [
+        {
+          "shipping_mode": "Sea Freight",
+          "on_time_delivery_pct": 38.6
+        },
+        {
+          "shipping_mode": "Air Cargo",
+          "on_time_delivery_pct": 38.36
+        }
+      ],
+      "manual_sql": "SELECT shipping_mode, ROUND(100.0 * AVG(CASE WHEN is_delayed = 0 THEN 1.0 ELSE 0.0 END), 2) AS on_time_delivery_pct FROM fct_export_orders GROUP BY shipping_mode ORDER BY on_time_delivery_pct DESC LIMIT 501",
+      "manual_row_count": 2,
+      "manual_preview": [
+        {
+          "shipping_mode": "Sea Freight",
+          "on_time_delivery_pct": 38.6
+        },
+        {
+          "shipping_mode": "Air Cargo",
+          "on_time_delivery_pct": 38.36
+        }
+      ],
+      "exact_row_match": true
+    },
+    {
+      "index": 6,
+      "question": "Which five products generated the most realized revenue?",
+      "status": "success",
+      "vanna_sql": "SELECT p.product_name, ROUND(SUM(o.order_value_inr_realized), 2) AS realized_revenue_inr FROM fct_export_orders AS o JOIN dim_products AS p ON o.product_id = p.product_id GROUP BY p.product_id, p.product_name ORDER BY realized_revenue_inr DESC LIMIT 5",
+      "vanna_row_count": 5,
+      "vanna_preview": [
+        {
+          "product_name": "Subsea Hydraulic Control Valves",
+          "realized_revenue_inr": 579800453.2
+        },
+        {
+          "product_name": "High-Torque Electric Motor Assemblies",
+          "realized_revenue_inr": 259684833.76
+        },
+        {
+          "product_name": "Heavy Duty Canvas Tarpaulins",
+          "realized_revenue_inr": 161154804.0
+        }
+      ],
+      "manual_sql": "SELECT p.product_name, ROUND(SUM(o.order_value_inr_realized), 2) AS realized_revenue_inr FROM fct_export_orders AS o JOIN dim_products AS p ON p.product_id = o.product_id GROUP BY p.product_name ORDER BY realized_revenue_inr DESC LIMIT 5",
+      "manual_row_count": 5,
+      "manual_preview": [
+        {
+          "product_name": "Subsea Hydraulic Control Valves",
+          "realized_revenue_inr": 579800453.2
+        },
+        {
+          "product_name": "High-Torque Electric Motor Assemblies",
+          "realized_revenue_inr": 259684833.76
+        },
+        {
+          "product_name": "Heavy Duty Canvas Tarpaulins",
+          "realized_revenue_inr": 161154804.0
+        }
+      ],
+      "exact_row_match": true
+    },
+    {
+      "index": 7,
+      "question": "What is the average transit time by destination country?",
+      "status": "success",
+      "vanna_sql": "SELECT destination_country, ROUND(AVG(transit_days), 2) AS avg_transit_days FROM fct_export_orders WHERE NOT transit_days IS NULL GROUP BY destination_country ORDER BY avg_transit_days DESC LIMIT 501",
+      "vanna_row_count": 12,
+      "vanna_preview": [
+        {
+          "destination_country": "Canada",
+          "avg_transit_days": 32.56
+        },
+        {
+          "destination_country": "United States",
+          "avg_transit_days": 31.54
+        },
+        {
+          "destination_country": "Germany",
+          "avg_transit_days": 27.12
+        }
+      ],
+      "manual_sql": "SELECT destination_country, ROUND(AVG(transit_days), 2) AS avg_transit_days FROM fct_export_orders GROUP BY destination_country ORDER BY avg_transit_days DESC LIMIT 501",
+      "manual_row_count": 12,
+      "manual_preview": [
+        {
+          "destination_country": "Canada",
+          "avg_transit_days": 32.56
+        },
+        {
+          "destination_country": "United States",
+          "avg_transit_days": 31.54
+        },
+        {
+          "destination_country": "Germany",
+          "avg_transit_days": 27.12
+        }
+      ],
+      "exact_row_match": true
+    },
+    {
+      "index": 8,
+      "question": "How many flagged orders are there for each compliance issue?",
+      "status": "success",
+      "vanna_sql": "SELECT compliance_flag_type, COUNT(*) AS flagged_order_count FROM fct_export_orders WHERE compliance_status <> 'Compliant' GROUP BY compliance_flag_type ORDER BY flagged_order_count DESC LIMIT 501",
+      "vanna_row_count": 6,
+      "vanna_preview": [
+        {
+          "compliance_flag_type": "Customs Inspection Hold",
+          "flagged_order_count": 40
+        },
+        {
+          "compliance_flag_type": "HS Code Discrepancy",
+          "flagged_order_count": 37
+        },
+        {
+          "compliance_flag_type": "Fumigation / Phytosanitary Certificate Delay",
+          "flagged_order_count": 34
+        }
+      ],
+      "manual_sql": "SELECT compliance_flag_type, COUNT(*) AS order_count FROM fct_export_orders WHERE COALESCE(compliance_flag_type, 'None') <> 'None' GROUP BY compliance_flag_type ORDER BY order_count DESC LIMIT 501",
+      "manual_row_count": 6,
+      "manual_preview": [
+        {
+          "compliance_flag_type": "Customs Inspection Hold",
+          "order_count": 40
+        },
+        {
+          "compliance_flag_type": "HS Code Discrepancy",
+          "order_count": 37
+        },
+        {
+          "compliance_flag_type": "Fumigation / Phytosanitary Certificate Delay",
+          "order_count": 34
+        }
+      ],
+      "exact_row_match": true
+    },
+    {
+      "index": 9,
+      "question": "Show realized revenue by settlement currency.",
+      "status": "success",
+      "vanna_sql": "SELECT settlement_currency, ROUND(SUM(order_value_inr_realized), 2) AS realized_revenue_inr FROM fct_export_orders GROUP BY settlement_currency ORDER BY realized_revenue_inr DESC LIMIT 501",
+      "vanna_row_count": 10,
+      "vanna_preview": [
+        {
+          "settlement_currency": "EUR",
+          "realized_revenue_inr": 404911255.89
+        },
+        {
+          "settlement_currency": "JPY",
+          "realized_revenue_inr": 189225440.12
+        },
+        {
+          "settlement_currency": "SGD",
+          "realized_revenue_inr": 169836440.14
+        }
+      ],
+      "manual_sql": "SELECT settlement_currency, ROUND(SUM(order_value_inr_realized), 2) AS realized_revenue_inr FROM fct_export_orders GROUP BY settlement_currency ORDER BY realized_revenue_inr DESC LIMIT 501",
+      "manual_row_count": 10,
+      "manual_preview": [
+        {
+          "settlement_currency": "EUR",
+          "realized_revenue_inr": 404911255.89
+        },
+        {
+          "settlement_currency": "JPY",
+          "realized_revenue_inr": 189225440.12
+        },
+        {
+          "settlement_currency": "SGD",
+          "realized_revenue_inr": 169836440.14
+        }
+      ],
+      "exact_row_match": true
+    },
+    {
+      "index": 10,
+      "question": "How many delayed orders were dispatched each month in 2025?",
+      "status": "success",
+      "vanna_sql": "SELECT STRFTIME('%Y-%m', dispatch_date) AS dispatch_month, COUNT(*) AS delayed_order_count FROM fct_export_orders WHERE is_delayed = 1 AND dispatch_date >= '2025-01-01' AND dispatch_date < '2026-01-01' GROUP BY dispatch_month ORDER BY dispatch_month LIMIT 501",
+      "vanna_row_count": 12,
+      "vanna_preview": [
+        {
+          "dispatch_month": "2025-01",
+          "delayed_order_count": 39
+        },
+        {
+          "dispatch_month": "2025-02",
+          "delayed_order_count": 49
+        },
+        {
+          "dispatch_month": "2025-03",
+          "delayed_order_count": 69
+        }
+      ],
+      "manual_sql": "SELECT STRFTIME('%Y-%m', dispatch_date) AS dispatch_month, COUNT(*) AS delayed_order_count FROM fct_export_orders WHERE is_delayed = 1 AND dispatch_date >= '2025-01-01' AND dispatch_date < '2026-01-01' GROUP BY dispatch_month ORDER BY dispatch_month LIMIT 501",
+      "manual_row_count": 12,
+      "manual_preview": [
+        {
+          "dispatch_month": "2025-01",
+          "delayed_order_count": 39
+        },
+        {
+          "dispatch_month": "2025-02",
+          "delayed_order_count": 49
+        },
+        {
+          "dispatch_month": "2025-03",
+          "delayed_order_count": 69
+        }
+      ],
+      "exact_row_match": true
+    }
+  ]
+}
