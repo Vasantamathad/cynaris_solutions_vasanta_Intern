@@ -1,4 +1,4 @@
-# W7D5: CIA Data Analyst Mode - 5-Query Full Feature Verification
+W7D5: CIA Data Analyst Mode - 5-Query Full Feature Verification
 
 - Dataset: `da_b2b_orders.csv` (1250 rows)
 - Session Temp File: `c4e2ee33_da_b2b_orders.csv`
