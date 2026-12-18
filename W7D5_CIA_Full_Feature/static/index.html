@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W7D5 CIA Data Analyst Mode - Full Feature</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      color: #1e293b;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 24px;
+      border-bottom: 3px solid #0f766e;
+    }
+    header h1 { margin: 0 0 4px 0; font-size: 20px; }
+    header p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 260px;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #0f766e;
+      color: #ffffff;
+      border: none;
+      font-weight: bold;
+    }
+    button.preset {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+    button.preset:hover { background: #cbd5e1; }
+    .status { font-size: 13px; color: #334155; margin-top: 6px; }
+    .status.error { color: #b91c1c; font-weight: bold; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+    }
+    .answer-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 14px;
+      white-space: pre-wrap;
+      min-height: 120px;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 360px;
+      width: 100%;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 12px;
+      max-height: 220px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CIA Data Analyst Mode - Full Feature</h1>
+    <p>Upload CSV (Pandas session) -> Query (PandasAI) -> Answer + Plotly JSON -> Chart.js Render</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>1. CSV Upload &amp; Session Setup</h2>
+      <div class="row">
+        <input type="file" id="csvFile" accept=".csv" />
+        <button class="primary" onclick="uploadCSV()">Upload CSV</button>
+        <span id="sessionInfo">Loading default session...</span>
+      </div>
+      <div id="previewTable"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Ask Natural Language Question (PandasAI)</h2>
+      <div class="row">
+        <input
+          type="text"
+          id="questionInput"
+          value="Which are the top 5 destination countries by total gross_profit_inr?"
+          placeholder="Ask a question about the uploaded CSV..."
+        />
+        <button class="primary" onclick="runQuery()">Analyze</button>
+      </div>
+      <div class="row">
+        <span>Sample 5 Queries:</span>
+        <button class="preset" onclick="askPreset(this.textContent)">Which are the top 5 destination countries by total gross_profit_inr?</button>
+        <button class="preset" onclick="askPreset(this.textContent)">What is the total fx_gain_loss_inr by origin_port?</button>
+        <button class="preset" onclick="askPreset(this.textContent)">How many orders are in each shipment_status category?</button>
+        <button class="preset" onclick="askPreset(this.textContent)">What is the average shipping_cost_inr by shipping_mode?</button>
+        <button class="preset" onclick="askPreset(this.textContent)">Show monthly total order_value_inr_realized trend.</button>
+      </div>
+      <div id="statusMsg" class="status">Ready.</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>3. PandasAI Answer</h2>
+        <div id="answerBox" class="answer-box">Run a query to see the answer.</div>
+        <details style="margin-top: 10px;">
+          <summary>Inspect Plotly JSON &amp; Generated Code</summary>
+          <pre id="plotlyJsonBox">No query executed yet.</pre>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>4. Chart.js Visualization (from Plotly JSON)</h2>
+        <div class="chart-wrap">
+          <canvas id="ciaChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeSessionId = null;
+    let chartInstance = null;
+
+    function setStatus(msg, isError) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = isError ? "status error" : "status";
+    }
+
+    async function initDefaultSession() {
+      const resp = await fetch("/health");
+      const data = await resp.json();
+      if (data.default_session_id) {
+        activeSessionId = data.default_session_id;
+        document.getElementById("sessionInfo").textContent =
+          "Default dataset ready (da_b2b_orders.csv, session: " + activeSessionId + ")";
+      } else {
+        document.getElementById("sessionInfo").textContent = "No CSV uploaded yet.";
+      }
+    }
+
+    function renderPreview(columns, rows) {
+      if (!rows || !rows.length) return;
+      const shownCols = columns.slice(0, 6);
+      let html = "<table><thead><tr>";
+      for (const col of shownCols) html += "<th>" + col + "</th>";
+      html += "</tr></thead><tbody>";
+      for (const r of rows) {
+        html += "<tr>";
+        for (const col of shownCols) html += "<td>" + (r[col] ?? "") + "</td>";
+        html += "</tr>";
+      }
+      html += "</tbody></table>";
+      document.getElementById("previewTable").innerHTML = html;
+    }
+
+    async function uploadCSV() {
+      const input = document.getElementById("csvFile");
+      if (!input.files.length) {
+        setStatus("Select a .csv file first.", true);
+        return;
+      }
+      const formData = new FormData();
+      formData.append("file", input.files[0]);
+      setStatus("Uploading and parsing CSV with Pandas...", false);
+
+      const resp = await fetch("/cia/csv-upload", { method: "POST", body: formData });
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus(data.detail || "Upload failed.", true);
+        return;
+      }
+
+      activeSessionId = data.session_id;
+      document.getElementById("sessionInfo").textContent =
+        "Uploaded: " + data.filename + " (" + data.row_count + " rows x " + data.column_count + " cols, session: " + activeSessionId + ")";
+      renderPreview(data.columns, data.preview_rows);
+      setStatus("CSV stored in temp session " + activeSessionId + ".", false);
+    }
+
+    function renderChartFromPlotlyJson(plotlyJson) {
+      const trace = (plotlyJson.data && plotlyJson.data[0]) || {};
+      const chartHint = plotlyJson.chart_hint || (trace.type === "pie" ? "doughnut" : "bar");
+      const labels = trace.labels || trace.x || [];
+      const values = trace.values || trace.y || [];
+      const titleText = (plotlyJson.layout && plotlyJson.layout.title && plotlyJson.layout.title.text) || "CIA Chart";
+      const metricLabel = plotlyJson.metric_label || trace.name || "Value";
+
+      const palette = [
+        "#0f766e", "#2563eb", "#d97706", "#dc2626", "#7c3aed",
+        "#059669", "#0284c7", "#ea580c", "#db2777", "#4f46e5"
+      ];
+
+      const ctx = document.getElementById("ciaChart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: chartHint === "line" ? "line" : (chartHint === "doughnut" ? "doughnut" : "bar"),
+        data: {
+          labels: labels,
+          datasets: [{
+            label: metricLabel,
+            data: values,
+            backgroundColor: chartHint === "line" ? "rgba(15, 118, 110, 0.2)" : labels.map((_, i) => palette[i % palette.length]),
+            borderColor: chartHint === "line" ? "#0f766e" : "#ffffff",
+            borderWidth: chartHint === "line" ? 2 : 1,
+            fill: chartHint === "line"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: { display: true, text: titleText }
+          }
+        }
+      });
+    }
+
+    async function runQuery() {
+      if (!activeSessionId) {
+        setStatus("Please upload a CSV first.", true);
+        return;
+      }
+      const question = document.getElementById("questionInput").value;
+      setStatus("Running PandasAI query...", false);
+
+      const resp = await fetch("/cia/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: activeSessionId, question: question })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus(data.detail || "Query failed.", true);
+        return;
+      }
+
+      const answerText = typeof data.answer === "object"
+        ? JSON.stringify(data.answer, null, 2)
+        : String(data.answer);
+      document.getElementById("answerBox").textContent = answerText;
+      document.getElementById("plotlyJsonBox").textContent = JSON.stringify(
+        {
+          generated_code: data.generated_code,
+          plotly_json: data.plotly_json
+        },
+        null,
+        2
+      );
+      renderChartFromPlotlyJson(data.plotly_json);
+      setStatus("Completed in " + data.latency_ms + " ms.", false);
+    }
+
+    function askPreset(q) {
+      document.getElementById("questionInput").value = q;
+      runQuery();
+    }
+
+    window.addEventListener("load", initDefaultSession);
+  </script>
+</body>
+</html>

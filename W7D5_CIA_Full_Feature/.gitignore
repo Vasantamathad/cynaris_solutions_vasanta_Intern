@@ -1,0 +1,4 @@
+temp_sessions/
+.venv/
+*.env
+__pycache__/
