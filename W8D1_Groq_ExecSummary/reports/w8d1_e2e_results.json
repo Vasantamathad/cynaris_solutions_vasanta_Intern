@@ -1,0 +1,69 @@
+{
+  "dataset": "da_b2b_orders.csv",
+  "session_id": "b97ba44b",
+  "insights_count": 5,
+  "insights": [
+    {
+      "index": 1,
+      "title": "Revenue & Margin Scale",
+      "headline_metric": "INR 1,724,140,493.69 realized revenue",
+      "details": [
+        "Dataset da_b2b_orders.csv covers 1,250 export orders across 31 columns (3.06% missing cells).",
+        "Total gross profit reached INR 494,730,887.74 with an average profit margin of 30.39%."
+      ],
+      "implication": "Strong baseline unit economics provide room to fix downstream logistics leakage."
+    },
+    {
+      "index": 2,
+      "title": "Late Delivery Bottleneck",
+      "headline_metric": "52.32% orders delivered late (654/1250)",
+      "details": [
+        "Delivered Late: 654 orders; Delivered On-Time: 416; Customs Hold / Delayed: 114.",
+        "Overall average transit lead time across shipments is 22.5 days."
+      ],
+      "implication": "Over half of export shipments miss target dates, creating SLA and penalty risk."
+    },
+    {
+      "index": 3,
+      "title": "Compliance Holds Drive Delays",
+      "headline_metric": "15.84% compliance exceptions (198 orders)",
+      "details": [
+        "Flagged orders averaged 30.05 transit days vs 22.5 days overall.",
+        "Customs Inspection Hold and documentation exceptions extend clearance lead times."
+      ],
+      "implication": "Pre-shipment compliance checks can cut transit variance on high-value lanes."
+    },
+    {
+      "index": 4,
+      "title": "FX Erosion by Indian Origin Port",
+      "headline_metric": "Net FX impact: INR -1,230,050.67",
+      "details": [
+        "Largest loss at Chennai Port (INMAA): INR -1,331,604.43.",
+        "Best performing port Ennore Port (INENR): INR +265,851.55."
+      ],
+      "implication": "FX hedging and faster settlement at Chennai Port can recover margin erosion."
+    },
+    {
+      "index": 5,
+      "title": "Top Profit Destination Markets",
+      "headline_metric": "Top market: Japan",
+      "details": [
+        "Japan: INR 52,801,619.80",
+        "Singapore: INR 49,387,218.30",
+        "Netherlands: INR 47,347,065.04"
+      ],
+      "implication": "Concentrate account retention and air/sea capacity on top-margin corridors."
+    }
+  ],
+  "model": "gemini-fallback:gemini-3.5-flash-lite",
+  "word_count": 157,
+  "executive_summary": "Analysis of the da_b2b_orders.csv dataset covering 1,250 export orders across 31 columns reveals a total realized revenue of INR 1,724,140,493.69 and a gross profit of INR 494,730,887.74, achieving an average profit margin of 30.39% with 3.06% missing cells. Despite strong unit economics, operational bottlenecks undermine performance. Specifically, 52.32% of orders, totaling 654 shipments, were delivered late out of 1,250 total orders, while 416 were on time and 114 faced customs holds or delays, pushing the overall average transit lead time to 22.5 days. Furthermore, 15.84% of orders, representing 198 compliance exceptions, experienced flagged delays, averaging 30.05 transit days due to customs inspection holds and documentation issues. Foreign exchange volatility resulted in a net FX impact of INR -1,230,050.67, driven primarily by Chennai Port at INR -1,331,604.43, contrasting with Ennore Port's gain of INR +265,851.55. Profitability is anchored by top destination markets led by Japan at INR 52,801,619.80, Singapore at INR 49,387,218.30, and the Netherlands at INR 47,347,065.04.",
+  "recommendations": [
+    "Implement pre-shipment compliance checks and documentation audits to resolve the 15.84% exception rate and reduce transit variance from the 30.05-day average.",
+    "Establish proactive FX hedging and accelerate settlement processes at Chennai Port to recover the INR -1,331,604.43 margin erosion and mitigate the total net FX impact of INR -1,230,050.67.",
+    "Prioritize account retention and allocate dedicated air and sea capacity to top-performing corridors like Japan, Singapore, and the Netherlands to secure high-margin revenue streams."
+  ],
+  "ppt_file": "tradesight_exec_summary.pptx",
+  "ppt_slide_count": 7,
+  "ppt_bytes": 38826
+}
