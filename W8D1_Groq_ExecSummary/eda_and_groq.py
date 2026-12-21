@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import os
 import re
+import time
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -362,13 +363,69 @@ def _parse_groq_response(text: str) -> tuple[str, list[str]]:
     return summary, recommendations[:3]
 
 
+def _call_gemini_fallback(prompt: str, api_key: str, model_name: str) -> tuple[str, str]:
+    """Fallback to Gemini REST API via httpx when GROQ_API_KEY is not configured."""
+    import httpx
+
+    clean_model = model_name.strip()
+    if clean_model.startswith("gemini/"):
+        clean_model = clean_model.split("/", 1)[1]
+    if clean_model.startswith("models/"):
+        clean_model = clean_model.split("/", 1)[1]
+    if not clean_model:
+        clean_model = "gemini-2.5-flash"
+
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{clean_model}:generateContent"
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 650},
+    }
+    response = None
+    for attempt in range(3):
+        response = httpx.post(
+            url,
+            params={"key": api_key},
+            json=payload,
+            timeout=60.0,
+        )
+        if response.status_code not in (429, 503) or attempt == 2:
+            break
+        time.sleep(2 * (attempt + 1))
+
+    assert response is not None
+    if response.status_code != 200:
+        raise GroqGenerationError(
+            f"Gemini fallback error ({response.status_code}): {response.text}"
+        )
+    data = response.json()
+    candidates = data.get("candidates") or []
+    if not candidates:
+        raise GroqGenerationError(f"Gemini fallback returned no candidates: {data}")
+    parts = candidates[0].get("content", {}).get("parts", [])
+    text = "".join(p.get("text", "") for p in parts).strip()
+    if not text:
+        raise GroqGenerationError("Gemini fallback returned an empty response.")
+    return text, f"gemini-fallback:{clean_model}"
+
+
 def default_groq_caller(prompt: str) -> tuple[str, str]:
-    """Call Groq chat completions API and return (raw_text, model_name)."""
+    """Call Groq chat completions API (or fall back to Gemini if only GEMINI_API_KEY is set)."""
     load_dotenv(BASE_DIR / ".env")
+    w5d1_env = BASE_DIR.parent / "W5D1_PandasAI" / ".env"
+    if w5d1_env.exists():
+        load_dotenv(w5d1_env, override=False)
+
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip() or "llama-3.3-70b-versatile"
 
     if not api_key:
+        gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if gemini_key:
+            gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+            return _call_gemini_fallback(prompt, gemini_key, gemini_model)
         raise GroqGenerationError(
             "GROQ_API_KEY is not set. Add GROQ_API_KEY to W8D1_Groq_ExecSummary/.env."
         )
