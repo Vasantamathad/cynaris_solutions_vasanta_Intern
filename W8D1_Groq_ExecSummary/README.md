@@ -1,13 +1,13 @@
-W8D1: Executive Summary Generation via Groq from Data Insights
+W8D2: Business Recommendations — AI Narrative from Analytics
 
-Data Analyst Intern 3M - Week 8, Day 1
+Data Analyst Intern 3M - Week 8, Day 2
 
 Core Concept & Indian Industry Relevance
 
-Analytics teams often spend hours turning raw EDA numbers into executive-ready narratives and slide decks. Combining automated Pandas EDA, fast LLM inference via Groq (`llama-3.3-70b-versatile`), and programmatic PowerPoint export (`python-pptx`) compresses that workflow into seconds:
+Analytics teams often spend hours turning raw EDA numbers into executive-ready narratives and actionable recommendations. Combining automated Pandas EDA, fast LLM inference via Groq (`llama-3.3-70b-versatile`), and programmatic PowerPoint export (`python-pptx`) compresses that workflow into seconds:
 
 -Upload CSV -> Pandas EDA:Extracts 5 structured insights directly from the data.
--Groq Prompt:Synthesizes those exact 5 insights into a ~200-word executive summary and 3 action items.
+-Groq Prompt:Synthesizes those exact 5 insights into a ~200-word executive summary and 3 business recommendations.
 -PowerPoint Export:Generates a 7-slide `.pptx` deck (1 title slide + 5 insight slides + 1 recommendation slide).
 
 Endpoints & UI

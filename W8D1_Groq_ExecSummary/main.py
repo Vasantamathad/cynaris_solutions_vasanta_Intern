@@ -1,4 +1,4 @@
-"""Live E2E verification: upload CSV -> 5-insight EDA -> Groq summary -> 7-slide PPTX download."""
+"""W8D2 live E2E verification: upload CSV -> 5-insight EDA -> Groq summary -> 7-slide PPTX download."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def main() -> int:
     ppt_out.write_bytes(ppt_resp.content)
 
     md_lines = [
-        "# W8D1: Executive Summary Generation via Groq",
+        "# W8D2: Business Recommendations — AI Narrative from Analytics",
         "",
         f"- Dataset: `{upload_data['filename']}` ({upload_data['row_count']} rows x {upload_data['column_count']} cols)",
         f"- Model: `{summary_data['model']}`",

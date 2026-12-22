@@ -1,4 +1,4 @@
-"""FastAPI service for W8D1: CSV Upload -> 5-Insight EDA -> Groq Summary -> PPTX Download."""
+"""FastAPI service for W8D2: CSV Upload -> 5-Insight EDA -> Groq Summary -> PPTX Download."""
 
 from __future__ import annotations
 
@@ -32,9 +32,9 @@ def create_app(
     preload_default_csv: bool = True,
 ) -> FastAPI:
     app = FastAPI(
-        title="CIA Executive Summary & PPT Export (Groq + python-pptx)",
-        description="W8D1 full flow: CSV upload -> EDA insights -> Groq 200-word summary -> PPT download.",
-        version="1.0.0",
+        title="W8D2 Business Recommendations & PPT Export (Groq + python-pptx)",
+        description="W8D2 full flow: CSV upload -> EDA insights -> Groq 200-word summary -> PPT download.",
+        version="2.0.0",
     )
     svc = service or ExecSummaryService()
     app.state.service = svc
