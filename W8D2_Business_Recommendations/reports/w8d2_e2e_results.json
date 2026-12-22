@@ -1,0 +1,83 @@
+{
+  "dataset": "da_b2b_orders.csv",
+  "session_id": "40a693e1",
+  "insights_count": 5,
+  "insights": [
+    {
+      "index": 1,
+      "title": "Shipping Mode Cost vs Reliability",
+      "headline_metric": "Sea: 1031 orders (33.27% on-time) vs Air: 219 orders",
+      "details": [
+        "Sea Freight averages INR 74,703.51 per order with 33.27% on-time delivery.",
+        "Air Cargo averages INR 99,146.47 per order with 33.33% on-time delivery."
+      ],
+      "implication": "Shift time-sensitive high-margin orders selectively toward faster lanes while renegotiating sea SLAs."
+    },
+    {
+      "index": 2,
+      "title": "Customs & Delivery Delay Risk",
+      "headline_metric": "768/1250 orders delayed (61.44%)",
+      "details": [
+        "114 shipments hit Customs Hold / Delayed; 198 orders were Exception Flagged.",
+        "Flagged orders incurred an average compliance delay of 7.62 days."
+      ],
+      "implication": "Pre-clearance document validation can remove avoidable customs detention penalties."
+    },
+    {
+      "index": 3,
+      "title": "Cost Breakdown & Margin Lever",
+      "headline_metric": "Average profit margin: 30.39%",
+      "details": [
+        "Total cost split: COGS 90.19%, Shipping 8.03%, Customs Handling 1.78%.",
+        "Total cost across 1,250 shipments in da_b2b_orders.csv reached INR 1,229,409,605.95."
+      ],
+      "implication": "Freight and customs represent over 8% of cost and can be trimmed faster than manufacturing COGS."
+    },
+    {
+      "index": 4,
+      "title": "Currency & Port FX Exposure",
+      "headline_metric": "Worst currency EUR: INR -1,307,524.42",
+      "details": [
+        "Worst origin port Chennai Port (INMAA) recorded net FX loss of INR -1,331,604.43.",
+        "Total net FX impact across all 10 currencies is INR -1,230,050.67."
+      ],
+      "implication": "Treasury should hedge EUR-denominated receivables and shorten booking-to-settlement windows."
+    },
+    {
+      "index": 5,
+      "title": "Revenue Corridor Concentration",
+      "headline_metric": "Top country: Japan (INR 189,225,440.12)",
+      "details": [
+        "Top 3 corridors by realized revenue: Japan (INR 189,225,440.12), Singapore (INR 169,836,440.14), United States (INR 166,832,909.22).",
+        "Leading SKU PRD-105 alone generated INR 579,800,453.20 in realized revenue."
+      ],
+      "implication": "Protect stock availability and dedicated carrier capacity for top 3 corridors and flagship SKUs."
+    }
+  ],
+  "model": "gemini-fallback:gemini-3.5-flash-lite",
+  "word_count": 192,
+  "narrative": "An analysis of the da_b2b_orders.csv dataset reveals critical operational vulnerabilities across supply chain corridors and financial structures. Total operational costs reached INR 1,229,409,605.95 across 1,250 shipments, with COGS consuming 90.19 percent, while shipping and customs handling account for 8.03 percent and 1.78 percent respectively. Although the average profit margin stands at 30.39 percent, overall reliability suffers significantly. A total of 768 out of 1,250 orders experienced delays, representing a 61.44 percent failure rate. Customs holds affected 114 shipments and 198 orders faced exception flags, generating an average compliance delay of 7.62 days. Shipping mode comparisons show Sea Freight averaging INR 74,703.51 per order with a 33.27 percent on-time delivery rate across 1,031 orders, while Air Cargo averages INR 99,146.47 with a 33.33 percent on-time rate across 219 orders. Currency and port volatility further erode profitability, driven by a total net foreign exchange loss of INR -1,230,050.67 across 10 currencies, led by EUR at INR -1,307,524.42 and Chennai Port at INR -1,331,604.43. Meanwhile, revenue generation concentrates heavily in top corridors like Japan at INR 189,225,440.12, Singapore at INR 169,836,440.14, and the United States at INR 166,832,909.22, alongside flagship SKU PRD-105 delivering INR 579,800,453.20.",
+  "recommendations": [
+    {
+      "priority": "P1 - High",
+      "owner": "Supply Chain Lead",
+      "target_kpi": "Reduce compliance delays below 3 days",
+      "action": "Implement pre-clearance document validation to eliminate customs detention penalties on flagged shipments."
+    },
+    {
+      "priority": "P2 - Medium",
+      "owner": "Treasury Lead",
+      "target_kpi": "Neutralize net FX losses of INR 1,230,050.67",
+      "action": "Hedge EUR-denominated receivables and shorten booking-to-settlement windows to mitigate port exchange exposure."
+    },
+    {
+      "priority": "P3 - Low",
+      "owner": "Logistics Director",
+      "target_kpi": "Improve on-time delivery above 50 percent",
+      "action": "Shift time-sensitive high-margin orders selectively to faster lanes and renegotiate sea freight service level agreements."
+    }
+  ],
+  "ppt_file": "tradesight_business_recommendations.pptx",
+  "ppt_slide_count": 7,
+  "ppt_bytes": 39430
+}
