@@ -1,0 +1,161 @@
+{
+  "dataset": "da_b2b_orders.csv",
+  "session_id": "04c48f4f",
+  "insights": [
+    {
+      "index": 1,
+      "title": "Top 5 Export Revenue Markets",
+      "headline_metric": "Top 5 markets drive 49.2% of revenue",
+      "details": [
+        "Total realized revenue across 1,250 shipments in da_b2b_orders.csv: INR 1,724,140,493.69.",
+        "Leader Japan generated INR 189,225,440.12."
+      ],
+      "implication": "Prioritize carrier capacity and key-account retention in top 5 destinations.",
+      "chart_kind": "bar",
+      "chart_labels": [
+        "Japan",
+        "Singapore",
+        "United States",
+        "Australia",
+        "United Kingdom"
+      ],
+      "chart_values": [
+        189.23,
+        169.84,
+        166.83,
+        162.34,
+        160.1
+      ],
+      "chart_ylabel": "Revenue (INR Millions)"
+    },
+    {
+      "index": 2,
+      "title": "Monthly Revenue Trend",
+      "headline_metric": "Peak month 2025-12: INR 184,418,275.37",
+      "details": [
+        "Tracked 14 active billing months across the export dataset.",
+        "Monthly average realized revenue is INR 123,152,892.41."
+      ],
+      "implication": "Align working capital and container bookings ahead of peak dispatch months.",
+      "chart_kind": "line",
+      "chart_labels": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02"
+      ],
+      "chart_values": [
+        96.37,
+        113.33,
+        101.4,
+        148.53,
+        103.28,
+        122.15,
+        111.91,
+        102.5,
+        158.4,
+        104.92,
+        129.27,
+        184.42,
+        125.72,
+        121.95
+      ],
+      "chart_ylabel": "Monthly Revenue (INR M)"
+    },
+    {
+      "index": 3,
+      "title": "Shipment Delivery Performance",
+      "headline_metric": "52.32% orders delivered late (654/1250)",
+      "details": [
+        "Delivered On-Time: 416 shipments.",
+        "Customs Hold / Delayed: 114 shipments."
+      ],
+      "implication": "Tighten transit SLA tracking to move late shipments back to on-time status.",
+      "chart_kind": "bar",
+      "chart_labels": [
+        "Delivered Late",
+        "Delivered On-Time",
+        "Customs Hold / Delayed",
+        "In Transit"
+      ],
+      "chart_values": [
+        654.0,
+        416.0,
+        114.0,
+        66.0
+      ],
+      "chart_ylabel": "Order Count"
+    },
+    {
+      "index": 4,
+      "title": "FX Gain / Loss by Indian Port",
+      "headline_metric": "Net FX impact: INR -1,230,050.67",
+      "details": [
+        "Worst port loss at Chennai Port (INMAA): INR -1,331,604.43.",
+        "Positive FX gain at Ennore Port (INENR): INR +265,851.55."
+      ],
+      "implication": "Apply currency hedging on high-volume receivables routed through Chennai Port.",
+      "chart_kind": "bar",
+      "chart_labels": [
+        "Chennai Port",
+        "Kattupalli Port",
+        "Ennore Port"
+      ],
+      "chart_values": [
+        -13.32,
+        -1.64,
+        2.66
+      ],
+      "chart_ylabel": "Net FX (INR Lakhs)"
+    },
+    {
+      "index": 5,
+      "title": "Compliance Exception Drivers",
+      "headline_metric": "1250 flagged orders (avg 1.21 delay days)",
+      "details": [
+        "Top issue: Customs Inspection Hold (40 orders).",
+        "Documentation and inspection holds add avoidable clearance wait times."
+      ],
+      "implication": "Run pre-dispatch document checks to eliminate repeat customs holds.",
+      "chart_kind": "barh",
+      "chart_labels": [
+        "Customs Inspection Hold",
+        "HS Code Discrepancy",
+        "Fumigation / Phytosanitary Certificate Delay",
+        "Documentation Incomplete",
+        "Tariff Rate Query"
+      ],
+      "chart_values": [
+        40.0,
+        37.0,
+        34.0,
+        32.0,
+        30.0
+      ],
+      "chart_ylabel": "Flagged Orders"
+    }
+  ],
+  "model": "gemini-fallback:gemini-3.5-flash-lite",
+  "word_count": 169,
+  "executive_summary": "An analysis of the da_b2b_orders export dataset reveals total realized revenue of INR 1,724,140,493.69 across 1,250 shipments. Concentration risk is evident, as the top five markets drive 49.2 percent of total earnings, with Japan leading at INR 189,225,440.12. Operations spanned 14 active billing months, achieving a monthly average revenue of INR 123,152,892.41, peaking sharply in December 2025 at INR 184,418,275.37. Delivery performance requires immediate intervention, given that 52.32 percent of orders, totaling 654 shipments, were delivered late. Specifically, 416 shipments met on-time targets while 114 faced customs holds or delays. Across all flagged orders, compliance exceptions averaged 1.21 delay days, led by 40 instances of customs inspection holds that created avoidable clearance bottlenecks. Financially, foreign exchange management resulted in a net loss of INR -1,230,050.67. Chennai Port recorded the worst regional loss at INR -1,331,604.43, whereas Ennore Port yielded a positive FX gain of INR +265,851.55. These metrics demonstrate that securing logistics capacity, accelerating customs clearance, and hedging currency exposure are vital for protecting operational margins and revenue growth.",
+  "recommendations": [
+    "Prioritize carrier capacity and key-account retention in the top five export markets to protect nearly half of total realized revenue.",
+    "Implement pre-dispatch document audits and tighter transit SLA tracking to eliminate customs inspection holds and reduce the 52.32 percent late-delivery rate.",
+    "Apply targeted currency hedging on high-volume receivables routed through Chennai Port to mitigate adverse foreign exchange losses."
+  ],
+  "ppt_file": "tradesight_ppt_report.pptx",
+  "ppt_slide_count": 7,
+  "embedded_charts_count": 5,
+  "speaker_notes_slides": 7,
+  "ppt_bytes": 219363
+}
