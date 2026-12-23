@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W8D3 PPT Report Export - python-pptx</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f6f8; color: #1e293b; }
+    header { background: #0f172a; color: #f8fafc; padding: 16px 24px; border-bottom: 3px solid #0f766e; }
+    header h1 { margin: 0 0 4px 0; font-size: 20px; }
+    header p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .container { max-width: 1150px; margin: 20px auto; padding: 0 16px; }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .card h2 { margin: 0 0 10px 0; font-size: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button { padding: 9px 14px; border-radius: 6px; font-size: 13px; cursor: pointer; border: none; font-weight: bold; }
+    button.primary { background: #0f766e; color: #ffffff; }
+    button.secondary { background: #1e293b; color: #ffffff; }
+    .status { font-size: 13px; color: #334155; margin-top: 8px; }
+    .status.error { color: #b91c1c; font-weight: bold; }
+    .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .insight-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f766e; border-radius: 6px; padding: 12px; }
+    .insight-card h3 { margin: 0 0 6px 0; font-size: 14px; }
+    .metric { font-weight: bold; color: #0f766e; margin-bottom: 6px; font-size: 13px; }
+    .insight-card ul { margin: 0 0 6px 0; padding-left: 18px; font-size: 12px; }
+    .summary-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 14px; line-height: 1.55; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CIA PPT Report Export (python-pptx + Embedded Charts + Groq)</h1>
+    <p>W8D3 Flow: Upload CSV -> 5 Chart-Backed EDA Insights -> Groq Summary -> 7-Slide Visual PPTX Download</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>1. Upload CSV &amp; Run EDA</h2>
+      <div class="row">
+        <input type="file" id="csvFile" accept=".csv" />
+        <button class="primary" onclick="uploadCSV()">Upload CSV</button>
+        <span id="sessionLabel">Checking default dataset...</span>
+      </div>
+      <div id="statusMsg" class="status">Ready.</div>
+    </div>
+
+    <div class="card">
+      <h2>2. Five Visual Insight Slides Preview</h2>
+      <div id="insightsContainer" class="insights-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Groq Executive Summary &amp; PPTX Download</h2>
+      <div class="row" style="margin-bottom: 12px;">
+        <button class="primary" onclick="generateSummary()">Generate Groq Summary (~200 Words)</button>
+        <button class="secondary" onclick="downloadPPT()">Download 7-Slide Visual PPTX</button>
+        <span id="wordCountBadge"></span>
+      </div>
+      <div id="summaryBox" class="summary-box">Click "Generate Groq Summary" to prepare the executive narrative for Slide 7.</div>
+      <div id="recsBox" style="margin-top: 10px; font-size: 13px;"></div>
+    </div>
+  </div>
+
+  <script>
+    let activeSessionId = null;
+
+    function setStatus(msg, isError) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = isError ? "status error" : "status";
+    }
+
+    function renderInsights(insights) {
+      const container = document.getElementById("insightsContainer");
+      container.innerHTML = "";
+      for (const item of insights) {
+        const div = document.createElement("div");
+        div.className = "insight-card";
+        const detailsHtml = item.details.map(d => "<li>" + d + "</li>").join("");
+        div.innerHTML =
+          "<h3>Slide " + (item.index + 1) + ": " + item.title + "</h3>" +
+          "<div class='metric'>" + item.headline_metric + "</div>" +
+          "<ul>" + detailsHtml + "</ul>" +
+          "<p style='font-size:12px;color:#475569;margin:0;'><strong>Chart:</strong> " +
+          item.chart_kind + " (" + item.chart_labels.length + " points) | " + item.implication + "</p>";
+        container.appendChild(div);
+      }
+    }
+
+    async function initDefault() {
+      const health = await fetch("/health").then(r => r.json());
+      if (health.default_session_id) {
+        activeSessionId = health.default_session_id;
+        const sess = await fetch("/cia/session/" + activeSessionId).then(r => r.json());
+        document.getElementById("sessionLabel").textContent =
+          "Loaded: " + sess.filename + " (" + sess.row_count + " rows, session: " + activeSessionId + ")";
+        renderInsights(sess.insights);
+      } else {
+        document.getElementById("sessionLabel").textContent = "Upload a CSV to start.";
+      }
+    }
+
+    async function uploadCSV() {
+      const input = document.getElementById("csvFile");
+      if (!input.files.length) {
+        setStatus("Choose a .csv file first.", true);
+        return;
+      }
+      const fd = new FormData();
+      fd.append("file", input.files[0]);
+      setStatus("Uploading CSV and extracting 5 visual insights...", false);
+
+      const resp = await fetch("/cia/csv-upload", { method: "POST", body: fd });
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus(data.detail || "Upload failed.", true);
+        return;
+      }
+      activeSessionId = data.session_id;
+      document.getElementById("sessionLabel").textContent =
+        "Uploaded: " + data.filename + " (" + data.row_count + " rows, session: " + activeSessionId + ")";
+      renderInsights(data.insights);
+      setStatus("Extracted 5 chart-backed insights for session " + activeSessionId + ".", false);
+    }
+
+    async function generateSummary() {
+      if (!activeSessionId) {
+        setStatus("Upload a CSV first.", true);
+        return;
+      }
+      setStatus("Generating ~200-word summary via Groq...", false);
+      const resp = await fetch("/cia/exec-summary", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: activeSessionId })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus(data.detail || "Summary generation failed.", true);
+        return;
+      }
+      document.getElementById("summaryBox").textContent = data.executive_summary;
+      document.getElementById("wordCountBadge").textContent =
+        "Word count: " + data.word_count + " words (model: " + data.model + ")";
+      document.getElementById("recsBox").innerHTML =
+        "<strong>Recommended Actions:</strong><ol>" +
+        data.recommendations.map(r => "<li>" + r + "</li>").join("") +
+        "</ol>";
+      setStatus("Summary ready. Download your 7-slide PPTX deck.", false);
+    }
+
+    function downloadPPT() {
+      if (!activeSessionId) {
+        setStatus("Upload a CSV first.", true);
+        return;
+      }
+      window.location.href = "/cia/export-ppt/" + activeSessionId;
+    }
+
+    window.addEventListener("load", initDefault);
+  </script>
+</body>
+</html>
