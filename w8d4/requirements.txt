@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pandas
+python-pptx
+python-multipart
+python-dotenv
+httpx<0.28.0,>=0.25.0
+groq
+pytest
