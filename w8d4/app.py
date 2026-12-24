@@ -1,4 +1,5 @@
 import io
+import math
 import os
 import re
 import uuid
@@ -57,6 +58,16 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     )
 
 
+def _num(val, digits=2):
+    try:
+        f = float(val)
+    except Exception:
+        return 0.0
+    if not math.isfinite(f):
+        return 0.0
+    return round(f, digits)
+
+
 def extract_insights(df, filename):
     rows = len(df)
     cols = len(df.columns)
@@ -72,14 +83,14 @@ def extract_insights(df, filename):
         "destination_country",
     }
     if needed.issubset(df.columns):
-        rev = float(df["order_value_inr_realized"].sum())
-        gp = float(df["gross_profit_inr"].sum())
-        margin = float(df["profit_margin_pct"].mean())
+        rev = _num(df["order_value_inr_realized"].sum())
+        gp = _num(df["gross_profit_inr"].sum())
+        margin = _num(df["profit_margin_pct"].mean())
         late_cnt = int((df["shipment_status"] == "Delivered Late").sum())
         late_pct = round((late_cnt / rows) * 100, 2)
         flagged = df[df["compliance_status"] == "Exception Flagged"]
         flag_pct = round((len(flagged) / rows) * 100, 2)
-        avg_transit = round(float(df["transit_days"].mean()), 2)
+        avg_transit = _num(df["transit_days"].mean())
         port_fx = df.groupby("origin_port")["fx_gain_loss_inr"].sum().round(2)
         top3 = (
             df.groupby("destination_country")["gross_profit_inr"]
@@ -88,6 +99,9 @@ def extract_insights(df, filename):
             .head(3)
             .round(2)
         )
+        low_port = str(port_fx.idxmin()) if len(port_fx) else "N/A"
+        low_port_val = _num(port_fx.min()) if len(port_fx) else 0.0
+        top_country = str(top3.index[0]) if len(top3) else "N/A"
         return [
             {
                 "title": "Revenue and Margin",
@@ -106,13 +120,13 @@ def extract_insights(df, filename):
             },
             {
                 "title": "FX Impact by Port",
-                "metric": f"Net FX: INR {float(df['fx_gain_loss_inr'].sum()):,.2f}",
-                "points": [f"Lowest port: {port_fx.idxmin()} (INR {float(port_fx.min()):,.2f})."],
+                "metric": f"Net FX: INR {_num(df['fx_gain_loss_inr'].sum()):,.2f}",
+                "points": [f"Lowest port: {low_port} (INR {low_port_val:,.2f})."],
             },
             {
                 "title": "Top Profit Markets",
-                "metric": f"Top market: {top3.index[0]}",
-                "points": [f"{c}: INR {v:,.2f}" for c, v in top3.items()],
+                "metric": f"Top market: {top_country}",
+                "points": [f"{c}: INR {_num(v):,.2f}" for c, v in top3.items()],
             },
         ]
 
@@ -127,8 +141,8 @@ def extract_insights(df, filename):
             insights.append(
                 {
                     "title": f"Metric: {c}",
-                    "metric": f"Sum = {float(df[c].sum()):,.2f}",
-                    "points": [f"Mean = {float(df[c].mean()):,.2f}"],
+                    "metric": f"Sum = {_num(df[c].sum()):,.2f}",
+                    "points": [f"Mean = {_num(df[c].mean()):,.2f}"],
                 }
             )
         elif cat_cols:
@@ -155,7 +169,7 @@ def run_data_query(df, question):
                 f"Net FX by port computed across {len(grp)} ports.",
                 "bar",
                 [str(k) for k in grp.index],
-                [float(v) for v in grp.values],
+                [_num(v) for v in grp.values],
             )
     if "status" in q or "late" in q or "delivery" in q:
         if "shipment_status" in df.columns:
@@ -164,7 +178,7 @@ def run_data_query(df, question):
                 f"Shipment status breakdown across {len(df)} orders.",
                 "doughnut",
                 [str(k) for k in vc.index],
-                [float(v) for v in vc.values],
+                [_num(v) for v in vc.values],
             )
     if "mode" in q or "shipping" in q:
         if {"shipping_mode", "shipping_cost_inr"}.issubset(df.columns):
@@ -173,7 +187,7 @@ def run_data_query(df, question):
                 "Average shipping cost (INR) by mode.",
                 "bar",
                 [str(k) for k in grp.index],
-                [float(v) for v in grp.values],
+                [_num(v) for v in grp.values],
             )
     if {"destination_country", "gross_profit_inr"}.issubset(df.columns):
         grp = df.groupby("destination_country")["gross_profit_inr"].sum().sort_values(ascending=False).head(6).round(2)
@@ -181,12 +195,12 @@ def run_data_query(df, question):
             f"Top {len(grp)} destination countries by gross profit (INR).",
             "bar",
             [str(k) for k in grp.index],
-            [float(v) for v in grp.values],
+            [_num(v) for v in grp.values],
         )
 
     num_cols = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c])]
     if num_cols:
-        means = [round(float(df[c].mean()), 2) for c in num_cols[:6]]
+        means = [_num(df[c].mean()) for c in num_cols[:6]]
         return f"Average values for numeric columns in {len(df)} rows.", "bar", num_cols[:6], means
     return f"Loaded {len(df)} rows across {len(df.columns)} columns.", "bar", list(df.columns[:5]), [float(len(df))] * min(5, len(df.columns))
 
