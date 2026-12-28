@@ -141,11 +141,18 @@ def run_experiments(
     csv_path: Path = DEFAULT_DATASET,
     mlruns_dir: Path = DEFAULT_MLRUNS,
     summary_path: Path = SUMMARY_FILE,
+    tracking_uri: str | None = None,
     test_size: float = 0.2,
     random_state: int = 42,
 ):
     mlruns_dir.mkdir(parents=True, exist_ok=True)
-    mlflow.set_tracking_uri(mlruns_dir.resolve().as_uri())
+    if tracking_uri is None:
+        db_path = mlruns_dir.parent / "mlflow.db"
+        tracking_uri = f"sqlite:///{db_path.resolve().as_posix()}"
+
+    mlflow.set_tracking_uri(tracking_uri)
+    if mlflow.get_experiment_by_name(EXPERIMENT_NAME) is None:
+        mlflow.create_experiment(EXPERIMENT_NAME, artifact_location=mlruns_dir.resolve().as_uri())
     mlflow.set_experiment(EXPERIMENT_NAME)
 
     X, y, raw_rows, clean_rows = load_and_prepare_data(csv_path)
@@ -212,10 +219,11 @@ def run_experiments(
                 sample_preds.to_csv(pred_path, index=False)
                 mlflow.log_artifact(str(pred_path), artifact_path="analysis")
 
+            log_kwargs = {"serialization_format": mlflow.sklearn.SERIALIZATION_FORMAT_CLOUDPICKLE}
             if "name" in inspect.signature(mlflow.sklearn.log_model).parameters:
-                mlflow.sklearn.log_model(pipe, name="model")
+                mlflow.sklearn.log_model(pipe, name="model", **log_kwargs)
             else:
-                mlflow.sklearn.log_model(pipe, artifact_path="model")
+                mlflow.sklearn.log_model(pipe, artifact_path="model", **log_kwargs)
 
             results.append(
                 {

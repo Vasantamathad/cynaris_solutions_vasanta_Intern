@@ -1,0 +1,72 @@
+{
+  "experiment_name": "CIA_DA_Export_Profit_Experiments",
+  "dataset": "da_b2b_orders.csv",
+  "raw_rows": 1250,
+  "clean_rows": 1250,
+  "target": "gross_profit_inr",
+  "best_run": {
+    "run_id": "08d3b5a9d6ae4295aa447c77eb0839f7",
+    "run_name": "linear_regression_baseline",
+    "model_family": "linear",
+    "params": {
+      "fit_intercept": true
+    },
+    "rmse_inr": 65293.55,
+    "mae_inr": 30354.66,
+    "r2_score": 0.9925,
+    "train_time_sec": 0.0169
+  },
+  "runs": [
+    {
+      "run_id": "08d3b5a9d6ae4295aa447c77eb0839f7",
+      "run_name": "linear_regression_baseline",
+      "model_family": "linear",
+      "params": {
+        "fit_intercept": true
+      },
+      "rmse_inr": 65293.55,
+      "mae_inr": 30354.66,
+      "r2_score": 0.9925,
+      "train_time_sec": 0.0169
+    },
+    {
+      "run_id": "b0155377c2c54ee4b1944b9f8f7df8b8",
+      "run_name": "ridge_alpha_10",
+      "model_family": "linear",
+      "params": {
+        "alpha": 10.0
+      },
+      "rmse_inr": 115885.96,
+      "mae_inr": 56861.9,
+      "r2_score": 0.9764,
+      "train_time_sec": 0.0099
+    },
+    {
+      "run_id": "fcd1c0aa9847409e94d191042aba98fc",
+      "run_name": "random_forest_depth_8",
+      "model_family": "tree_ensemble",
+      "params": {
+        "n_estimators": 120,
+        "max_depth": 8
+      },
+      "rmse_inr": 136703.33,
+      "mae_inr": 47680.87,
+      "r2_score": 0.9672,
+      "train_time_sec": 0.6379
+    },
+    {
+      "run_id": "f5ed4a8000904960916b423e7d8fb8b6",
+      "run_name": "gradient_boosting_lr_008",
+      "model_family": "boosting",
+      "params": {
+        "n_estimators": 150,
+        "learning_rate": 0.08,
+        "max_depth": 4
+      },
+      "rmse_inr": 118923.47,
+      "mae_inr": 41683.22,
+      "r2_score": 0.9752,
+      "train_time_sec": 0.5931
+    }
+  ]
+}
