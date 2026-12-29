@@ -34,9 +34,9 @@ def test_model_registry_versions_aliases_and_load(tmp_path):
     client = MlflowClient(tracking_uri=out["tracking_uri"])
     champ_ver = client.get_model_version_by_alias(MODEL_NAME, "champion")
     chal_ver = client.get_model_version_by_alias(MODEL_NAME, "challenger")
-    assert champ_ver.version == out["champion_version"]
-    assert chal_ver.version == out["challenger_version"]
-    assert champ_ver.version != chal_ver.version
+    assert str(champ_ver.version) == str(out["champion_version"])
+    assert str(chal_ver.version) == str(out["challenger_version"])
+    assert str(champ_ver.version) != str(chal_ver.version)
 
     model = mlflow.sklearn.load_model(out["champion_uri"])
     X, _ = load_data()
