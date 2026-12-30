@@ -1,0 +1,16 @@
+feature,importance
+num__order_value_inr_booked,0.8170604062892063
+num__customs_handling_inr,0.16004680197058488
+num__cogs_inr,0.00560477459973939
+num__order_quantity,0.005234520829074922
+num__fx_drift_pct,0.0032246372809530198
+num__shipping_cost_inr,0.0030492272632880357
+cat__settlement_currency_SGD,0.0015303286220415273
+cat__settlement_currency_SAR,0.0014818127550691239
+num__transit_days,0.0007816286127125285
+cat__settlement_currency_GBP,0.0003388750521734958
+cat__shipping_mode_Air Cargo,0.0003301875992481845
+cat__origin_port_Kattupalli Port (INKAT),0.0002956118231431547
+cat__compliance_status_Compliant,0.0002817817870644664
+num__compliance_delay_days,0.0002493897195592648
+cat__shipping_mode_Sea Freight,0.00024373485140794245

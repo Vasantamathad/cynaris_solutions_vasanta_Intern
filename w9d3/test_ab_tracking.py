@@ -9,7 +9,7 @@ W9D3_DIR = Path(__file__).resolve().parent
 if str(W9D3_DIR) not in sys.path:
     sys.path.insert(0, str(W9D3_DIR))
 
-from ab_test_tracking import EXPERIMENT_NAME, run_ab_test  # noqa: E402
+from ab_test_tracking import EXPERIMENT_NAME, run_ab_test
 
 
 def test_ab_test_parent_and_nested_runs_logged(tmp_path):
@@ -41,7 +41,6 @@ def test_ab_test_parent_and_nested_runs_logged(tmp_path):
     assert exp is not None
 
     runs_df = mlflow.search_runs(experiment_ids=[exp.experiment_id])
-    # 1 parent summary run + 2 nested variant runs (A and B)
     assert len(runs_df) == 3
 
     client = MlflowClient(tracking_uri=out["tracking_uri"])
