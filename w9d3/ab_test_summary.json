@@ -1,0 +1,38 @@
+{
+  "tracking_uri": "sqlite:///E:/Cynaris_solutions/w9d3/mlflow.db",
+  "experiment_name": "CIA_DA_AB_Test_Tracking",
+  "ab_test_id": "ab_export_profit_v1",
+  "parent_run_id": "9367e49f099243f0865e8d61cf7cea0d",
+  "alpha": 0.05,
+  "statistical_test": {
+    "method": "Welch two-sample t-test on absolute error",
+    "t_statistic": 0.1067,
+    "p_value": 0.915091,
+    "is_significant": false,
+    "mae_reduction_b_over_a_inr": 1188.12,
+    "within_10pct_uplift_pct": 20.4,
+    "decision": "no_significant_difference_keep_A"
+  },
+  "variants": {
+    "A": {
+      "run_id": "3f25300c85db4fe6b1c4bd3e8358b030",
+      "run_name": "variant_A_control",
+      "algorithm": "Ridge(alpha=10.0)",
+      "sample_size": 250,
+      "mae_inr": 51648.83,
+      "rmse_inr": 116286.69,
+      "r2_score": 0.9671,
+      "within_10pct_rate": 26.4
+    },
+    "B": {
+      "run_id": "559cfe8ba55e4a8aba2f4a965471bab6",
+      "run_name": "variant_B_treatment",
+      "algorithm": "GradientBoostingRegressor",
+      "sample_size": 250,
+      "mae_inr": 50460.71,
+      "rmse_inr": 150260.66,
+      "r2_score": 0.9478,
+      "within_10pct_rate": 46.8
+    }
+  }
+}

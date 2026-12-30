@@ -1,0 +1,6 @@
+mlflow
+scikit-learn
+scipy
+pandas
+numpy
+pytest

@@ -1,0 +1,16 @@
+feature,importance
+num__customs_handling_inr,17393526763.274117
+num__order_value_inr_booked,17326443829.92047
+cat__compliance_status_Exception Flagged,1878791287.9616537
+cat__compliance_status_Compliant,1878791287.6532047
+num__cogs_inr,1569844.4080601148
+num__shipping_cost_inr,97933.40390504991
+num__fx_drift_pct,24402.728204318057
+cat__settlement_currency_SGD,8358.258947372437
+cat__settlement_currency_CAD,6334.297842246803
+cat__shipping_mode_Sea Freight,5306.40573147192
+cat__shipping_mode_Air Cargo,5306.373723308978
+cat__settlement_currency_ZAR,5294.260504186153
+cat__settlement_currency_SAR,4797.983068913221
+cat__settlement_currency_EUR,4071.916031479222
+cat__settlement_currency_AUD,3846.4899328083725
