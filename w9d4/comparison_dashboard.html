@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>W9D4 - MLflow Model Version Comparison Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1080px; margin: 24px auto; padding: 0 16px; background: #f8fafc; color: #1e293b; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #f1f5f9; padding: 12px; border-radius: 6px; }
+    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #e2e8f0; }
+    @media (max-width: 800px) { .kpis, .charts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h2>MLflow Dashboard: Model Version Comparison (export_profit_comparison_model)</h2>
+  <p>Experiment: CIA_DA_Model_Version_Comparison | Tracking Store: sqlite:///E:/Cynaris_solutions/w9d4/mlflow.db</p>
+
+  <div class="kpis">
+    <div class="kpi"><strong>Total Versions Compared</strong><div>4</div></div>
+    <div class="kpi"><strong>Champion Version</strong><div>v1</div></div>
+    <div class="kpi"><strong>Challenger Version</strong><div>v2</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Version Comparison Matrix</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Version</th>
+          <th>Run Label</th>
+          <th>Algorithm</th>
+          <th>RMSE (INR)</th>
+          <th>MAE (INR)</th>
+          <th>R2</th>
+          <th>Delta vs Best RMSE</th>
+          <th>Rank</th>
+          <th>Alias</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>v1</td><td>v1_linear_baseline</td><td>LinearRegression</td><td>65,293.55</td><td>30,354.66</td><td>0.9925</td><td>+0.00</td><td>1</td><td>champion</td></tr><tr><td>v2</td><td>v2_ridge_alpha_10</td><td>Ridge</td><td>115,885.96</td><td>56,861.90</td><td>0.9764</td><td>+50,592.41</td><td>2</td><td>challenger</td></tr><tr><td>v3</td><td>v3_rf_120_trees</td><td>RandomForestRegressor</td><td>136,703.33</td><td>47,680.87</td><td>0.9672</td><td>+71,409.78</td><td>4</td><td>archived_candidate</td></tr><tr><td>v4</td><td>v4_gbr_150_trees</td><td>GradientBoostingRegressor</td><td>118,923.47</td><td>41,683.22</td><td>0.9752</td><td>+53,629.92</td><td>3</td><td>archived_candidate</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="charts">
+    <div class="card">
+      <h3>Validation RMSE (INR) - Lower is Better</h3>
+      <canvas id="rmseChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>R2 Score - Higher is Better</h3>
+      <canvas id="r2Chart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const labels = ["v1 (LinearRegression)", "v2 (Ridge)", "v3 (RandomForestRegressor)", "v4 (GradientBoostingRegressor)"];
+    new Chart(document.getElementById("rmseChart"), {
+      type: "bar",
+      data: { labels: labels, datasets: [{ label: "RMSE (INR)", data: [65293.55, 115885.96, 136703.33, 118923.47], backgroundColor: "#0f766e" }] }
+    });
+    new Chart(document.getElementById("r2Chart"), {
+      type: "bar",
+      data: { labels: labels, datasets: [{ label: "R2 Score", data: [0.9925, 0.9764, 0.9672, 0.9752], backgroundColor: "#1d4ed8" }] }
+    });
+  </script>
+</body>
+</html>
