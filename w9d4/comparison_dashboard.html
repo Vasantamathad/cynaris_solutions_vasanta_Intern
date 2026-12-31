@@ -13,6 +13,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     th { background: #e2e8f0; }
+    .table-scroll { overflow-x: auto; }
     @media (max-width: 800px) { .kpis, .charts { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -28,6 +29,7 @@
 
   <div class="card">
     <h3>Version Comparison Matrix</h3>
+    <div class="table-scroll">
     <table>
       <thead>
         <tr>
@@ -46,6 +48,7 @@
         <tr><td>v1</td><td>v1_linear_baseline</td><td>LinearRegression</td><td>65,293.55</td><td>30,354.66</td><td>0.9925</td><td>+0.00</td><td>1</td><td>champion</td></tr><tr><td>v2</td><td>v2_ridge_alpha_10</td><td>Ridge</td><td>115,885.96</td><td>56,861.90</td><td>0.9764</td><td>+50,592.41</td><td>2</td><td>challenger</td></tr><tr><td>v3</td><td>v3_rf_120_trees</td><td>RandomForestRegressor</td><td>136,703.33</td><td>47,680.87</td><td>0.9672</td><td>+71,409.78</td><td>4</td><td>archived_candidate</td></tr><tr><td>v4</td><td>v4_gbr_150_trees</td><td>GradientBoostingRegressor</td><td>118,923.47</td><td>41,683.22</td><td>0.9752</td><td>+53,629.92</td><td>3</td><td>archived_candidate</td></tr>
       </tbody>
     </table>
+    </div>
   </div>
 
   <div class="charts">

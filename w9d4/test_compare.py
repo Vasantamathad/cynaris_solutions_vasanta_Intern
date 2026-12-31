@@ -2,6 +2,7 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
 from mlflow import MlflowClient
 
 W9D4_DIR = Path(__file__).resolve().parent
@@ -39,3 +40,21 @@ def test_register_and_compare_four_model_versions(tmp_path):
     client = MlflowClient(tracking_uri=uri)
     champ = client.get_model_version_by_alias(MODEL_NAME, "champion")
     assert str(champ.version) == str(out["champion_version"])
+
+
+def test_compare_without_registered_versions_reports_clear_error(monkeypatch, tmp_path):
+    class EmptyModelRegistry:
+        def __init__(self, tracking_uri):
+            pass
+
+        def search_model_versions(self, filter_string):
+            return []
+
+    monkeypatch.setattr("compare_versions.MlflowClient", EmptyModelRegistry)
+
+    with pytest.raises(ValueError, match="No registered versions found"):
+        compare_registered_versions(
+            tracking_uri="sqlite:///unused.db",
+            summary_path=tmp_path / "summary.json",
+            dashboard_path=tmp_path / "dashboard.html",
+        )

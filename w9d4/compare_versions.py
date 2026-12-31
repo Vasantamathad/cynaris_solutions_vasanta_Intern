@@ -138,6 +138,8 @@ def compare_registered_versions(
 ):
     client = MlflowClient(tracking_uri=tracking_uri)
     versions = client.search_model_versions(f"name='{MODEL_NAME}'")
+    if not versions:
+        raise ValueError(f"No registered versions found for model '{MODEL_NAME}'.")
 
     rows = []
     for mv in versions:
@@ -153,13 +155,13 @@ def compare_registered_versions(
                 "run_id": mv.run_id,
                 "label": tags.get("run_label", run.info.run_name or f"v{ver_str}"),
                 "algorithm": params.get("algorithm", "unknown"),
-                "rmse_inr": round(float(metrics.get("rmse_inr", 0.0)), 2),
-                "mae_inr": round(float(metrics.get("mae_inr", 0.0)), 2),
-                "r2_score": round(float(metrics.get("r2_score", 0.0)), 4),
+                "rmse_inr": round(float(metrics["rmse_inr"]), 2),
+                "mae_inr": round(float(metrics["mae_inr"]), 2),
+                "r2_score": round(float(metrics["r2_score"]), 4),
             }
         )
 
-    rows.sort(key=lambda item: item["rmse_inr"])
+    rows.sort(key=lambda item: (item["rmse_inr"], item["version_num"]))
     best_rmse = rows[0]["rmse_inr"]
 
     for idx, row in enumerate(rows, start=1):
@@ -194,6 +196,12 @@ def compare_registered_versions(
 
 def _write_dashboard_html(summary: dict, dashboard_path: Path):
     versions = summary["versions"]
+    challenger_version = summary["challenger_version"]
+    challenger_display = (
+        f"v{html.escape(str(challenger_version))}"
+        if challenger_version is not None
+        else "Not assigned"
+    )
     labels_json = json.dumps([f"v{v['version']} ({v['algorithm']})" for v in versions])
     rmse_json = json.dumps([v["rmse_inr"] for v in versions])
     r2_json = json.dumps([v["r2_score"] for v in versions])
@@ -229,6 +237,7 @@ def _write_dashboard_html(summary: dict, dashboard_path: Path):
     table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}
     th, td {{ border: 1px solid #cbd5e1; padding: 8px; text-align: left; }}
     th {{ background: #e2e8f0; }}
+    .table-scroll {{ overflow-x: auto; }}
     @media (max-width: 800px) {{ .kpis, .charts {{ grid-template-columns: 1fr; }} }}
   </style>
 </head>
@@ -239,11 +248,12 @@ def _write_dashboard_html(summary: dict, dashboard_path: Path):
   <div class="kpis">
     <div class="kpi"><strong>Total Versions Compared</strong><div>{summary['total_versions']}</div></div>
     <div class="kpi"><strong>Champion Version</strong><div>v{html.escape(str(summary['champion_version']))}</div></div>
-    <div class="kpi"><strong>Challenger Version</strong><div>v{html.escape(str(summary['challenger_version']))}</div></div>
+    <div class="kpi"><strong>Challenger Version</strong><div>{challenger_display}</div></div>
   </div>
 
   <div class="card">
     <h3>Version Comparison Matrix</h3>
+    <div class="table-scroll">
     <table>
       <thead>
         <tr>
@@ -262,6 +272,7 @@ def _write_dashboard_html(summary: dict, dashboard_path: Path):
         {"".join(table_rows)}
       </tbody>
     </table>
+    </div>
   </div>
 
   <div class="charts">
