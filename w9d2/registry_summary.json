@@ -1,0 +1,44 @@
+{
+  "tracking_uri": "sqlite:///E:/Cynaris_solutions/w9d2/mlflow.db",
+  "experiment_name": "CIA_DA_Model_Registry_Demo",
+  "registered_model": "export_profit_analyst_model",
+  "champion_version": "1",
+  "challenger_version": "2",
+  "champion_uri": "models:/export_profit_analyst_model@champion",
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "42c9f0ff04a34cf88213017911d6b842",
+      "run_name": "v1_ridge_alpha_10",
+      "rmse_inr": 115885.96,
+      "mae_inr": 56861.9,
+      "r2_score": 0.9764,
+      "model_uri": "models:/m-04a332c04bce418b9e6954d6cb8d98c9"
+    },
+    {
+      "version": "2",
+      "run_id": "1bcab69edbcc4b4888c9d08240c4a069",
+      "run_name": "v2_gbr_150_trees",
+      "rmse_inr": 118923.47,
+      "mae_inr": 41683.22,
+      "r2_score": 0.9752,
+      "model_uri": "models:/m-ea95bd6a517645f0abca86d5db042fc5"
+    }
+  ],
+  "sample_inference": {
+    "actual_gross_profit_inr": [
+      199777.63,
+      41878.52,
+      2112434.37,
+      45540.2,
+      93050.32
+    ],
+    "predicted_gross_profit_inr": [
+      213589.45,
+      77228.24,
+      2293677.17,
+      44334.62,
+      151705.02
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "tracking_uri": "sqlite:///E:/Cynaris_solutions/w9d4/mlflow.db",
+  "experiment_name": "CIA_DA_Model_Version_Comparison",
+  "registered_model": "export_profit_comparison_model",
+  "total_versions": 4,
+  "champion_version": "1",
+  "challenger_version": "2",
+  "versions": [
+    {
+      "version": "1",
+      "version_num": 1,
+      "run_id": "c5749057e7af469c8fdd475ed2e2cf93",
+      "label": "v1_linear_baseline",
+      "algorithm": "LinearRegression",
+      "rmse_inr": 65293.55,
+      "mae_inr": 30354.66,
+      "r2_score": 0.9925,
+      "rank": 1,
+      "rmse_delta_vs_best": 0.0,
+      "alias": "champion"
+    },
+    {
+      "version": "2",
+      "version_num": 2,
+      "run_id": "f31ab9ce1f1d4bfab21743cd3643c604",
+      "label": "v2_ridge_alpha_10",
+      "algorithm": "Ridge",
+      "rmse_inr": 115885.96,
+      "mae_inr": 56861.9,
+      "r2_score": 0.9764,
+      "rank": 2,
+      "rmse_delta_vs_best": 50592.41,
+      "alias": "challenger"
+    },
+    {
+      "version": "3",
+      "version_num": 3,
+      "run_id": "9c9a940b045b4e378d3376217dfaa368",
+      "label": "v3_rf_120_trees",
+      "algorithm": "RandomForestRegressor",
+      "rmse_inr": 136703.33,
+      "mae_inr": 47680.87,
+      "r2_score": 0.9672,
+      "rank": 4,
+      "rmse_delta_vs_best": 71409.78,
+      "alias": "archived_candidate"
+    },
+    {
+      "version": "4",
+      "version_num": 4,
+      "run_id": "6ff800cf38ce4a90a3e6ebe6c6138ee8",
+      "label": "v4_gbr_150_trees",
+      "algorithm": "GradientBoostingRegressor",
+      "rmse_inr": 118923.47,
+      "mae_inr": 41683.22,
+      "r2_score": 0.9752,
+      "rank": 3,
+      "rmse_delta_vs_best": 53629.92,
+      "alias": "archived_candidate"
+    }
+  ]
+}
