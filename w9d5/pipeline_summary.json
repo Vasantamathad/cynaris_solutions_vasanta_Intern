@@ -1,0 +1,74 @@
+{
+  "tracking_uri": "sqlite:///E:/Cynaris_solutions/w9d5/mlflow.db",
+  "experiment_name": "CIA_W9_Tracked_DA_Pipeline",
+  "registered_model": "export_profit_w9_pipeline",
+  "dataset": "da_b2b_orders.csv",
+  "raw_rows": 1250,
+  "clean_rows": 1250,
+  "split_sizes": {
+    "train": 750,
+    "val": 250,
+    "ab_holdout": 250
+  },
+  "champion_version": "1",
+  "challenger_version": "3",
+  "experiment_runs": [
+    {
+      "version": "1",
+      "run_id": "60ba2b0bb75e4000a63f84fe126d2a2b",
+      "run_name": "linear_baseline",
+      "algorithm": "LinearRegression",
+      "rmse_inr": 44591.69,
+      "mae_inr": 23800.16,
+      "r2_score": 0.9949,
+      "within_10pct_rate": 58.8,
+      "train_time_sec": 0.0137,
+      "alias": "champion"
+    },
+    {
+      "version": "2",
+      "run_id": "ff651a37d48b4beebacdef6fe9bfa38b",
+      "run_name": "ridge_alpha_10",
+      "algorithm": "Ridge",
+      "rmse_inr": 100156.95,
+      "mae_inr": 53198.27,
+      "r2_score": 0.9745,
+      "within_10pct_rate": 39.2,
+      "train_time_sec": 0.0177,
+      "alias": "candidate"
+    },
+    {
+      "version": "3",
+      "run_id": "abe54fea2d5a40fdb9090ba50859884b",
+      "run_name": "gbr_150_trees",
+      "algorithm": "GradientBoostingRegressor",
+      "rmse_inr": 64408.93,
+      "mae_inr": 19141.5,
+      "r2_score": 0.9894,
+      "within_10pct_rate": 86.8,
+      "train_time_sec": 0.4109,
+      "alias": "challenger"
+    }
+  ],
+  "ab_holdout": {
+    "parent_run_id": "bc80595d4a82496f91128bdd9ab0306c",
+    "t_statistic": -0.7559,
+    "p_value": 0.45084,
+    "is_significant": false,
+    "decision": "champion_confirmed",
+    "champion_metrics": {
+      "version": "1",
+      "rmse_inr": 54432.16,
+      "mae_inr": 26763.1,
+      "r2_score": 0.9924,
+      "within_10pct_rate": 56.0
+    },
+    "challenger_metrics": {
+      "version": "3",
+      "rmse_inr": 140245.03,
+      "mae_inr": 36502.43,
+      "r2_score": 0.9738,
+      "within_10pct_rate": 83.2
+    }
+  }
+}
