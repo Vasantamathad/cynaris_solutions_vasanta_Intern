@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>W9D5 - Tracked DA Experiment Pipeline</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1080px; margin: 24px auto; padding: 0 16px; background: #f8fafc; color: #1e293b; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #f1f5f9; padding: 12px; border-radius: 6px; }
+    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #e2e8f0; }
+    @media (max-width: 800px) { .kpis, .charts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h2>W9D5: Tracked DA Experiment Pipeline</h2>
+  <p>Dataset: da_b2b_orders.csv (1250 rows) | Registered Model: export_profit_w9_pipeline</p>
+
+  <div class="kpis">
+    <div class="kpi"><strong>Models Tracked</strong><div>3</div></div>
+    <div class="kpi"><strong>Champion Version</strong><div>v1</div></div>
+    <div class="kpi"><strong>Challenger Version</strong><div>v3</div></div>
+    <div class="kpi"><strong>A/B p-value</strong><div>0.45084 (champion_confirmed)</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Registered Model Versions Comparison</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Version</th>
+          <th>Run Name</th>
+          <th>Algorithm</th>
+          <th>RMSE (INR)</th>
+          <th>MAE (INR)</th>
+          <th>R2</th>
+          <th>Alias</th>
+        </tr>
+      </thead>
+      <tbody><tr><td>v1</td><td>linear_baseline</td><td>LinearRegression</td><td>44,591.69</td><td>23,800.16</td><td>0.9949</td><td>champion</td></tr><tr><td>v2</td><td>ridge_alpha_10</td><td>Ridge</td><td>100,156.95</td><td>53,198.27</td><td>0.9745</td><td>candidate</td></tr><tr><td>v3</td><td>gbr_150_trees</td><td>GradientBoostingRegressor</td><td>64,408.93</td><td>19,141.50</td><td>0.9894</td><td>challenger</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="charts">
+    <div class="card"><canvas id="rmseChart"></canvas></div>
+    <div class="card"><canvas id="r2Chart"></canvas></div>
+  </div>
+
+  <script>
+    const labels = ["v1 (LinearRegression)", "v2 (Ridge)", "v3 (GradientBoostingRegressor)"];
+    new Chart(document.getElementById("rmseChart"), {
+      type: "bar",
+      data: { labels: labels, datasets: [{ label: "Validation RMSE (INR)", data: [44591.69, 100156.95, 64408.93], backgroundColor: "#0f766e" }] }
+    });
+    new Chart(document.getElementById("r2Chart"), {
+      type: "bar",
+      data: { labels: labels, datasets: [{ label: "Validation R2", data: [0.9949, 0.9745, 0.9894], backgroundColor: "#1d4ed8" }] }
+    });
+  </script>
+</body>
+</html>
